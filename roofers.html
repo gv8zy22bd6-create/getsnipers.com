@@ -459,7 +459,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         <label for="nm">Your name<input id="nm" name="name" type="text" autocomplete="name" required></label>
         <label for="em">Email<input id="em" name="email" type="email" autocomplete="email" required></label>
         <label for="ph">Mobile number (optional)<input id="ph" name="phone" type="tel" autocomplete="tel" placeholder="e.g. (214) 555-0123"></label>
-        <label class="callme"><input type="checkbox" id="cm" name="call-me" value="yes"> <span><b>Have our AI call me right now.</b> Your phone rings within 60 seconds and you hear exactly what your customers would. US numbers only, one automated demo call.</span></label>
+        <label class="callme"><input type="checkbox" id="cm" name="call-me" value="yes"> <span><b>Have our AI call me with a demo.</b> Your phone rings within 60 seconds (8 AM–9 PM Texas time) and you hear exactly what your customers would. <small style="display:block;margin-top:6px;color:var(--muted)">By ticking this box, I agree that GetSnipers may call the number above once, using an AI-generated voice, to give me a demo. The call is recorded. US numbers only. This is not a condition of buying anything.</small></span></label>
         <label for="hf">Where did you hear about us?<select id="hf" name="heard-from"><option value="">Choose one (optional)</option><option>Google search</option><option>ChatGPT</option><option>Claude</option><option>Gemini</option><option>Perplexity or another AI</option><option>An email from us</option><option>A friend or colleague</option><option>Other</option></select></label>
       </div>
       <p class="err" id="err" role="alert"></p>
@@ -589,7 +589,7 @@ f.addEventListener("submit",e=>{e.preventDefault();
   if(bad){$("err").textContent=bad.type==="email"?"Please enter a valid email so we can reach you.":"Please fill in this field to continue.";bad.focus();return}
   if(step===3&&$("cm").checked){const d=$("ph").value.replace(/\D/g,"");if(!(d.length===10||(d.length===11&&d[0]==="1"))){$("err").textContent="Enter a US mobile number so our AI can call you, or untick the box.";$("ph").focus();return}}
   if(step<3){step++;show();f.querySelector(`.fs[data-step="${step}"] input`)?.focus();return}
-  sendForm(f).then(()=>{f.hidden=true;document.querySelector(".steps").hidden=true;if($("cm").checked){$("ringing").hidden=false}$("done").hidden=false}).catch(()=>{$("err").textContent="Sorry, that didn't send. Please email getsnipers@icloud.com."})});
+  sendForm(f).then(()=>{f.hidden=true;document.querySelector(".steps").hidden=true;if($("cm").checked){const h=+new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",hour:"numeric",hourCycle:"h23"}).format(new Date());if(h<8||h>=21){$("ringing").textContent="📞 It's outside calling hours in Texas, so our AI will call you at 9 AM Texas time."}$("ringing").hidden=false}$("done").hidden=false}).catch(()=>{$("err").textContent="Sorry, that didn't send. Please email getsnipers@icloud.com."})});
 function sendForm(form){const live=/(^|\.)getsnipers\.com$|\.netlify\.app$/.test(location.hostname);if(!live)return Promise.resolve();
  const w=form.querySelector('input[name="wants"]');if(w){w.value=[...form.querySelectorAll('input[type=checkbox]:checked:not([name=call-me])')].map(c=>c.value).join(", ")}
  return fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(new FormData(form)).toString()}).then(r=>{if(!r.ok)throw new Error("send")})}
