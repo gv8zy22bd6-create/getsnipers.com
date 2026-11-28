@@ -262,7 +262,7 @@ const $=id=>document.getElementById(id);
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const S={
  clinic:{c:"var(--clinic)",cs:"var(--clinic-soft)",leak:"Clients who came once and never came back",why:"Most didn't leave unhappy. Nobody asked them back at the right moment.",metric:"Example list: 800 of 1,300 clients with no visit in 60+ days",pct:62,example:"800 lapsed clients × 3% rebooking × £250",value:"£6,000",note:"back from one campaign (example; your numbers will differ)",fix:"Rebook",price:"£0 until 10 bookings",href:"clinics.html"},
- roof:{c:"var(--roof)",cs:"var(--roof-soft)",leak:"Calls that rang out while you were on a roof",why:"Homeowners with a leak don't leave voicemails. They call the next roofer.",metric:"Example: 3 in 10 missed calls are real jobs",pct:30,example:"10 missed calls/week × 30% real × 20% won × $10,000",value:"$26,000",note:"a month at stake (example; your numbers will differ)",fix:"Storm-Ready Call Catcher",price:"$0 until 3 qualified leads",href:"roofers.html"}};
+ roof:{c:"var(--roof)",cs:"var(--roof-soft)",leak:"Calls that rang out while you were on a roof",why:"Homeowners with a leak don't leave voicemails. They call the next roofer.",metric:"Example: 1 in 4 missed calls is a real job",pct:25,example:"4 missed calls/week × 25% real × 20% won × $10,000",value:"$8,660",note:"a month at stake (example; your numbers will differ)",fix:"Storm-Ready Call Catcher",price:"$0 until 3 qualified leads",href:"roofers.html"}};
 let cur="roof";
 function render(){const s=S[cur],b=$("scanBody");b.style.setProperty("--c",s.c);b.style.setProperty("--cs",s.cs);
  b.innerHTML=`<div class="leak"><span class="ic">!</span><div><b>The leak: ${s.leak}</b><span>${s.why}</span></div></div>
