@@ -140,7 +140,7 @@ footer a{color:var(--muted)}
     <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M3 11V3h8M21 3h8v8M29 21v8h-8M11 29H3v-8" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="16" r="4.6" fill="var(--accent)"/></svg>
     GetSnipers
   </a>
-  <nav class="links" aria-label="Main"><a href="clinics.html">For clinics</a><a href="roofers.html">For roofers</a><a href="#how">How we work</a><a href="#faq">FAQ</a></nav>
+  <nav class="links" aria-label="Main"><a href="roofers.html">For roofers</a><a href="clinics.html">For clinics</a><a href="#how">How we work</a><a href="#faq">FAQ</a></nav>
   <a class="btn small" href="#contact">Find my leak</a>
 </div></header>
 
@@ -157,8 +157,8 @@ footer a{color:var(--muted)}
     </div>
     <div class="scan" aria-label="Leak scanner">
       <div class="tabs" role="tablist">
-        <button class="tab" role="tab" type="button" aria-selected="true" data-k="clinic" style="--c:var(--clinic)">Aesthetic clinic</button>
-        <button class="tab" role="tab" type="button" aria-selected="false" data-k="roof" style="--c:var(--roof)">Roofing company</button>
+        <button class="tab" role="tab" type="button" aria-selected="true" data-k="roof" style="--c:var(--roof)">Roofing company</button>
+        <button class="tab" role="tab" type="button" aria-selected="false" data-k="clinic" style="--c:var(--clinic)">Aesthetic clinic</button>
       </div>
       <div class="body" id="scanBody" role="tabpanel"></div>
     </div>
@@ -174,19 +174,19 @@ footer a{color:var(--muted)}
 <section id="services"><div class="wrap">
   <div class="sechead"><span class="k">What we fix</span><h2>One system per industry. Built for how your customers actually buy.</h2></div>
   <div class="doors">
-    <a class="door" href="clinics.html" style="--c:var(--clinic);--cs:var(--clinic-soft)">
-      <span class="k">UK aesthetic clinics</span><h3>Rebook</h3>
-      <p>Wins back clients who came once and never returned, and books them into your diary.</p>
-      <ul><li>Messages timed by treatment cycle</li><li>Every reply answered and booked</li><li>Reminders and review requests included</li></ul>
-      <div class="price"><b>£0</b><span class="muted">until we've booked your first 10 appointments, then £197/month</span></div>
-      <span class="go">See Rebook for clinics →</span>
-    </a>
     <a class="door" href="roofers.html" style="--c:var(--roof);--cs:var(--roof-soft)">
       <span class="k">Texas roofing contractors</span><h3>After-Hours Catcher</h3>
       <p>An AI receptionist that answers every call you miss and sends you the lead in seconds.</p>
       <ul><li>Answers 24/7, flags emergencies</li><li>Name, address, ZIP, insurance captured</li><li>21-day follow-up for quiet homeowners</li></ul>
       <div class="price"><b>$0</b><span class="muted">until we catch your first 3 qualified leads, then $147/month</span></div>
       <span class="go">See the roofing system →</span>
+    </a>
+    <a class="door" href="clinics.html" style="--c:var(--clinic);--cs:var(--clinic-soft)">
+      <span class="k">UK aesthetic clinics</span><h3>Rebook</h3>
+      <p>Wins back clients who came once and never returned, and books them into your diary.</p>
+      <ul><li>Messages timed by treatment cycle</li><li>Every reply answered and booked</li><li>Reminders and review requests included</li></ul>
+      <div class="price"><b>£0</b><span class="muted">until we've booked your first 10 appointments, then £197/month</span></div>
+      <span class="go">See Rebook for clinics →</span>
     </a>
   </div>
 </div></section>
@@ -230,7 +230,7 @@ footer a{color:var(--muted)}
   </div>
   <div>
     <form class="formcard" id="cf" name="leak-audit" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate><input type="hidden" name="form-name" value="leak-audit"><p hidden><label>Leave empty<input name="bot-field"></label></p>
-      <label for="biz">Your business<select id="biz" name="business"><option value="clinic">Aesthetic clinic / med spa</option><option value="roof">Roofing company</option><option value="other">Something else</option></select></label>
+      <label for="biz">Your business<select id="biz" name="business"><option value="roof">Roofing company</option><option value="clinic">Aesthetic clinic / med spa</option><option value="other">Something else</option></select></label>
       <label for="cn">Your name<input id="cn" name="name" type="text" autocomplete="name" required></label>
       <label for="ce">Email<input id="ce" name="email" type="email" autocomplete="email" required></label>
       <p class="err" id="cerr" role="alert"></p>
@@ -251,7 +251,7 @@ const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const S={
  clinic:{c:"var(--clinic)",cs:"var(--clinic-soft)",leak:"Clients who came once and never came back",why:"Most didn't leave unhappy. Nobody asked them back at the right moment.",metric:"Example list: 800 of 1,300 clients with no visit in 60+ days",pct:62,example:"800 lapsed clients × 3% rebooking × £250",value:"£6,000",note:"back from one campaign (example; your numbers will differ)",fix:"Rebook",price:"£0 until 10 bookings",href:"clinics.html"},
  roof:{c:"var(--roof)",cs:"var(--roof-soft)",leak:"Calls that rang out while you were on a roof",why:"Homeowners with a leak don't leave voicemails. They call the next roofer.",metric:"Example: 3 in 10 missed calls are real jobs",pct:30,example:"10 missed calls/week × 30% real × 20% won × $10,000",value:"$26,000",note:"a month at stake (example; your numbers will differ)",fix:"After-Hours Catcher",price:"$0 until 3 qualified leads",href:"roofers.html"}};
-let cur="clinic";
+let cur="roof";
 function render(){const s=S[cur],b=$("scanBody");b.style.setProperty("--c",s.c);b.style.setProperty("--cs",s.cs);
  b.innerHTML=`<div class="leak"><span class="ic">!</span><div><b>The leak: ${s.leak}</b><span>${s.why}</span></div></div>
  <div class="meter"><div class="row"><span>${s.metric}</span><span>${s.pct}%</span></div><div class="bar"><i id="fill"></i></div></div>
