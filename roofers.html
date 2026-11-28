@@ -211,6 +211,8 @@ details p{color:var(--muted);padding-bottom:18px;max-width:68ch}
 .steps i.on{background:var(--accent)}
 .fs{display:grid;gap:14px}
 label{display:grid;gap:6px;font-size:.88rem;color:var(--muted);font-weight:600}
+label.callme{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border:1px dashed var(--accent);border-radius:10px;background:var(--accent-soft);color:var(--ink);font-weight:400;line-height:1.45;cursor:pointer}
+label.callme input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:var(--accent)}
 input[type=text],input[type=email],input[type=tel],select,textarea{font:inherit;font-size:1rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:13px 14px;width:100%}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips label{flex-direction:row;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:9px 14px;cursor:pointer;color:var(--ink);font-weight:500}
@@ -456,7 +458,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <div class="fs" data-step="3" hidden>
         <label for="nm">Your name<input id="nm" name="name" type="text" autocomplete="name" required></label>
         <label for="em">Email<input id="em" name="email" type="email" autocomplete="email" required></label>
-        <label for="ph">Phone (optional)<input id="ph" name="phone" type="tel" autocomplete="tel"></label>
+        <label for="ph">Mobile number (optional)<input id="ph" name="phone" type="tel" autocomplete="tel" placeholder="e.g. (214) 555-0123"></label>
+        <label class="callme"><input type="checkbox" id="cm" name="call-me" value="yes"> <span><b>Have our AI call me right now.</b> Your phone rings within 60 seconds and you hear exactly what your customers would. US numbers only, one automated demo call.</span></label>
+        <label for="hf">Where did you hear about us?<select id="hf" name="heard-from"><option value="">Choose one (optional)</option><option>Google search</option><option>ChatGPT</option><option>Claude</option><option>Gemini</option><option>Perplexity or another AI</option><option>An email from us</option><option>A friend or colleague</option><option>Other</option></select></label>
       </div>
       <p class="err" id="err" role="alert"></p>
       <div class="formnav">
@@ -468,6 +472,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <div class="done" id="done" hidden>
       <span class="k">Got it</span>
       <h3>You're on the list.</h3>
+      <p id="ringing" hidden style="margin:0;font-weight:700;color:var(--ink)">📞 Keep your phone close: our AI is calling you now.</p>
       <p class="muted">We'll email you within one working day to book your 20-minute setup call. In the meantime, call the demo line and hear what your customers will hear.</p>
       <p style="margin:4px 0 0"><a class="callbtn" href="tel:+14696943967">📞 Call 469-694-3967</a></p>
     </div>
@@ -582,10 +587,11 @@ $("back").addEventListener("click",()=>{step--;show()});
 f.addEventListener("submit",e=>{e.preventDefault();
   const cur=f.querySelector(`.fs[data-step="${step}"]`);const bad=[...cur.querySelectorAll("input[required]")].find(i=>!i.value.trim()||(i.type==="email"&&!/^\S+@\S+\.\S+$/.test(i.value)));
   if(bad){$("err").textContent=bad.type==="email"?"Please enter a valid email so we can reach you.":"Please fill in this field to continue.";bad.focus();return}
+  if(step===3&&$("cm").checked){const d=$("ph").value.replace(/\D/g,"");if(!(d.length===10||(d.length===11&&d[0]==="1"))){$("err").textContent="Enter a US mobile number so our AI can call you, or untick the box.";$("ph").focus();return}}
   if(step<3){step++;show();f.querySelector(`.fs[data-step="${step}"] input`)?.focus();return}
-  sendForm(f).then(()=>{f.hidden=true;document.querySelector(".steps").hidden=true;$("done").hidden=false}).catch(()=>{$("err").textContent="Sorry, that didn't send. Please email getsnipers@icloud.com."})});
+  sendForm(f).then(()=>{f.hidden=true;document.querySelector(".steps").hidden=true;if($("cm").checked){$("ringing").hidden=false}$("done").hidden=false}).catch(()=>{$("err").textContent="Sorry, that didn't send. Please email getsnipers@icloud.com."})});
 function sendForm(form){const live=/(^|\.)getsnipers\.com$|\.netlify\.app$/.test(location.hostname);if(!live)return Promise.resolve();
- const w=form.querySelector('input[name="wants"]');if(w){w.value=[...form.querySelectorAll('input[type=checkbox]:checked')].map(c=>c.value).join(", ")}
+ const w=form.querySelector('input[name="wants"]');if(w){w.value=[...form.querySelectorAll('input[type=checkbox]:checked:not([name=call-me])')].map(c=>c.value).join(", ")}
  return fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(new FormData(form)).toString()}).then(r=>{if(!r.ok)throw new Error("send")})}
 
 show();
