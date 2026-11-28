@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>After-Hours Catcher</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="AI receptionist for Texas roofers: every missed call answered, qualified and sent to you in seconds. $147/month, $0 until your first 3 qualified leads.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+/* Layout: storm-desk landing page. Dark-first "after-hours" console; sections follow Sabri's 17-step order:
+   callout > promise > live call proof > problem > mechanism > steps > calculator > stack/offer > guarantee > compare > FAQ > form > PS */
+:root{
+  --bg:#0e1317; --bg2:#121920; --panel:#161e25; --panel2:#1b252e; --line:#27333d;
+  --ink:#e9eef1; --muted:#95a3ad; --dim:#6c7a85;
+  --accent:#ff7a2f; --accent-ink:#1a0d05; --accent-soft:rgba(255,122,47,.13);
+  --hot:#ff5252; --hot-soft:rgba(255,82,82,.14); --ok:#4cc38a; --ok-soft:rgba(76,195,138,.14);
+  --radar:#4cc38a;
+  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --body:"Public Sans",system-ui,-apple-system,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --r:12px; color-scheme:dark;
+}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){
+  --bg:#f4f2ef; --bg2:#ebe8e3; --panel:#ffffff; --panel2:#f7f5f2; --line:#ddd8d1;
+  --ink:#171b1f; --muted:#5d666e; --dim:#8a9299;
+  --accent:#d4561a; --accent-ink:#ffffff; --accent-soft:rgba(212,86,26,.10);
+  --hot:#c62828; --hot-soft:rgba(198,40,40,.09); --ok:#1f8a57; --ok-soft:rgba(31,138,87,.10); --radar:#1f8a57; color-scheme:light}}
+:root[data-theme="light"]{
+  --bg:#f4f2ef; --bg2:#ebe8e3; --panel:#ffffff; --panel2:#f7f5f2; --line:#ddd8d1;
+  --ink:#171b1f; --muted:#5d666e; --dim:#8a9299;
+  --accent:#d4561a; --accent-ink:#ffffff; --accent-soft:rgba(212,86,26,.10);
+  --hot:#c62828; --hot-soft:rgba(198,40,40,.09); --ok:#1f8a57; --ok-soft:rgba(31,138,87,.10); --radar:#1f8a57; color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+@media (min-width:900px){body{padding-bottom:0}}
+.wrap{max-width:1140px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+section{padding-block:72px}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.02;letter-spacing:.005em;text-wrap:balance;margin:0;text-transform:uppercase}
+h1{font-size:clamp(2.7rem,7vw,4.9rem)}
+h2{font-size:clamp(2.1rem,4.6vw,3.3rem)}
+h3{font-size:1.45rem;letter-spacing:.01em}
+p{margin:0}
+a{color:var(--accent)}
+.k{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);display:inline-flex;align-items:center;gap:8px}
+.k::before{content:"";width:18px;height:2px;background:currentColor}
+.lead{font-size:1.15rem;color:var(--muted);max-width:60ch}
+.muted{color:var(--muted)} .fine{font-size:.82rem;color:var(--dim)}
+.hl{color:var(--accent)}
+.stack{display:grid;gap:18px;align-content:start}
+.sechead{display:grid;gap:14px;max-width:760px;margin-bottom:36px}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--accent);color:var(--accent-ink);font-family:var(--body);font-weight:700;font-size:1rem;padding:15px 24px;border-radius:10px;border:0;text-decoration:none;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease;box-shadow:0 10px 30px -12px var(--accent)}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.small{padding:10px 16px;font-size:.9rem}
+.nope{display:inline-block;margin-top:10px;font-size:.85rem;color:var(--dim);text-decoration:underline;text-underline-offset:3px;cursor:pointer;background:none;border:0;padding:0;font-family:inherit}
+:is(.btn,a,button,input,select,textarea,summary,[role="switch"]):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+/* header */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
+.logo{display:inline-flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-family:var(--display);font-weight:800;font-size:1.45rem;text-transform:uppercase;letter-spacing:.02em}
+.logo svg{flex:none}
+.logo small{font-family:var(--mono);font-size:.62rem;color:var(--dim);letter-spacing:.1em;font-weight:500;margin-left:2px}
+nav.links{display:none;gap:26px;font-weight:600;font-size:.92rem}
+nav.links a{color:var(--muted);text-decoration:none}
+nav.links a:hover{color:var(--ink)}
+@media (min-width:900px){nav.links{display:flex}}
+.top .btn{display:none}
+@media (min-width:640px){.top .btn{display:inline-flex}}
+/* hero */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center;padding-block:56px 72px;position:relative;z-index:1}
+@media (max-width:920px){.hero .grid{grid-template-columns:minmax(0,1fr);gap:36px;padding-block:36px 56px}}
+#radar{position:absolute;right:-180px;top:-140px;width:720px;height:720px;max-width:none;opacity:.35;pointer-events:none;z-index:0}
+@media (max-width:920px){#radar{right:-260px;top:-260px;opacity:.22}}
+.callout{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--muted);justify-self:start}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--hot);box-shadow:0 0 0 0 var(--hot);animation:ping 1.8s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,82,82,.6)}70%{box-shadow:0 0 0 9px rgba(255,82,82,0)}100%{box-shadow:0 0 0 0 rgba(255,82,82,0)}}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.86rem;color:var(--muted)}
+.trust span{display:inline-flex;align-items:center;gap:7px}
+.trust span::before{content:"✓";color:var(--ok);font-weight:700}
+.trybox{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 16px;border:1px dashed var(--accent);border-radius:var(--r);background:var(--accent-soft)}
+.trybox .num{font-family:var(--mono);font-weight:700;font-size:1.1rem;color:var(--ink);user-select:all;white-space:nowrap}
+.copy{font:600 .78rem var(--mono);padding:6px 10px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+/* call console */
+.console{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 30px 80px -40px rgba(0,0,0,.7);overflow:hidden;min-width:0}
+.console .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--panel2);font-family:var(--mono);font-size:.74rem;color:var(--muted)}
+.console .bar b{color:var(--ink);font-weight:500}
+.live{display:inline-flex;align-items:center;gap:7px;color:var(--ok)}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.wave{display:flex;gap:3px;align-items:center;height:28px;padding:0 16px;margin-top:14px}
+.wave span{flex:1;background:var(--accent);opacity:.7;border-radius:2px;height:20%;animation:wv 1.1s ease-in-out infinite}
+@keyframes wv{0%,100%{height:18%}50%{height:90%}}
+.tx{display:grid;gap:10px;padding:14px 16px 6px}
+.line{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;font-size:.9rem;align-items:baseline}
+.line .who{font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);padding-top:2px}
+.line.ai .who{color:var(--accent)}
+.line p{min-height:1.4em}
+.leadcard{margin:12px 16px 16px;border:1px solid var(--hot);background:var(--hot-soft);border-radius:10px;padding:12px 14px;display:grid;gap:8px;transition:opacity .4s ease,transform .4s ease}
+.leadcard.wait{opacity:.0;transform:translateY(6px)}
+.leadhead{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-family:var(--mono);font-size:.72rem}
+.tag{font-weight:700;letter-spacing:.08em;color:#fff;background:var(--hot);padding:2px 8px;border-radius:4px}
+.lf{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 14px;font-size:.86rem}
+.lf dt{color:var(--muted)} .lf dd{margin:0;font-weight:600}
+.console .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted)}
+.replay{font:600 .78rem var(--mono);background:none;border:1px solid var(--line);color:var(--ink);padding:6px 10px;border-radius:6px;cursor:pointer}
+/* problem strip */
+.strip{background:var(--bg2);border-bottom:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-block:36px}
+@media (max-width:760px){.stats{grid-template-columns:minmax(0,1fr)}}
+.stat b{display:block;font-family:var(--display);font-size:2.6rem;line-height:1;color:var(--ink)}
+.stat span{color:var(--muted);font-size:.92rem}
+.stat a{font-size:.75rem;color:var(--dim)}
+/* mechanism */
+.mech{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:900px){.mech{grid-template-columns:minmax(0,1fr)}}
+.fail{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:grid;gap:10px;align-content:start}
+.fail .x{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--hot)}
+.fail ul{margin:0;padding-left:18px;color:var(--muted);font-size:.93rem;display:grid;gap:4px}
+.win{margin-top:16px;border:1px solid var(--accent);background:linear-gradient(135deg,var(--accent-soft),transparent 70%),var(--panel);border-radius:16px;padding:28px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:center}
+@media (max-width:900px){.win{grid-template-columns:minmax(0,1fr)}}
+.win ol{margin:0;padding:0;list-style:none;display:grid;gap:12px;counter-reset:s}
+.win li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start}
+.win li::before{counter-increment:s;content:counter(s);font-family:var(--mono);font-weight:700;width:34px;height:34px;border-radius:8px;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink)}
+.win li b{display:block}
+.win li span{color:var(--muted);font-size:.93rem}
+/* calculator */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media (max-width:900px){.calc{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px;display:grid;gap:22px;align-content:start;min-width:0}
+.field{display:grid;gap:8px}
+.field .row{display:flex;justify-content:space-between;gap:10px;font-size:.92rem;color:var(--muted)}
+.field .row b{font-family:var(--mono);color:var(--ink);font-weight:500}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:6px;background:var(--line);outline-offset:6px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--accent);border:3px solid var(--panel);box-shadow:0 0 0 1px var(--accent);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--accent);border:3px solid var(--panel);cursor:pointer}
+.result{background:var(--panel2)}
+.big{font-family:var(--display);font-size:clamp(3rem,7vw,4.6rem);line-height:.95;color:var(--accent);font-variant-numeric:tabular-nums}
+.rows{display:grid;gap:10px}
+.rows div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px;font-size:.95rem}
+.rows b{font-family:var(--mono);font-weight:500;font-variant-numeric:tabular-nums}
+.payback{background:var(--ok-soft);border:1px solid var(--ok);border-radius:10px;padding:14px 16px;font-weight:600}
+.payback b{font-family:var(--mono)}
+/* offer */
+.offer{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:20px;align-items:start}
+@media (max-width:900px){.offer{grid-template-columns:minmax(0,1fr)}}
+.items{display:grid;gap:10px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;transition:border-color .2s,background .2s}
+.item[data-on="true"]{border-color:var(--accent);background:linear-gradient(90deg,var(--accent-soft),transparent 60%),var(--panel)}
+.item b{display:block;font-size:1rem}
+.item span{color:var(--muted);font-size:.88rem}
+.item .inc{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;color:var(--ok);margin-left:6px}
+.sw{width:50px;height:28px;border-radius:999px;background:var(--line);position:relative;border:0;cursor:pointer;flex:none;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--ink);transition:transform .2s}
+.sw[aria-checked="true"]{background:var(--accent)}
+.sw[aria-checked="true"]::after{transform:translateX(22px);background:var(--accent-ink)}
+.price{position:sticky;top:90px;background:var(--panel);border:1px solid var(--accent);border-radius:16px;padding:26px;display:grid;gap:16px}
+.price .amt{font-family:var(--display);font-size:4.4rem;line-height:.9}
+.price .amt small{font-family:var(--body);font-size:1rem;color:var(--muted);font-weight:500;text-transform:none}
+.zero{background:var(--ok-soft);border:1px solid var(--ok);border-radius:10px;padding:12px 14px;font-weight:700}
+.zero span{display:block;font-weight:400;font-size:.88rem;color:var(--muted)}
+.your{font-size:.88rem;color:var(--muted);display:grid;gap:4px}
+.your b{color:var(--ink)}
+.scar{display:flex;gap:10px;align-items:center;font-size:.88rem;color:var(--muted)}
+.meter{flex:1;height:8px;border-radius:8px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;width:40%;background:var(--accent)}
+/* guarantee */
+.guar{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:30px;background:var(--panel)}
+@media (max-width:700px){.guar{grid-template-columns:minmax(0,1fr)}}
+.seal{width:132px;height:132px;border-radius:50%;border:2px dashed var(--ok);display:grid;place-items:center;text-align:center;font-family:var(--display);text-transform:uppercase;color:var(--ok);font-size:1.25rem;line-height:1;padding:12px}
+/* compare */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:.92rem}
+th,td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+th.us,td.us{background:var(--accent-soft)}
+th.us{color:var(--accent)}
+td .y{color:var(--ok);font-weight:700} td .n{color:var(--hot);font-weight:700}
+tr:last-child td{border-bottom:0}
+/* faq */
+.faq{display:grid;gap:10px;max-width:820px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 20px}
+summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:700;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--mono);color:var(--accent);font-size:1.2rem;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);padding-bottom:18px;max-width:68ch}
+/* form */
+.formcard{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:30px;display:grid;gap:22px;max-width:640px}
+.steps{display:flex;gap:8px}
+.steps i{flex:1;height:5px;border-radius:5px;background:var(--line);transition:background .3s}
+.steps i.on{background:var(--accent)}
+.fs{display:grid;gap:14px}
+label{display:grid;gap:6px;font-size:.88rem;color:var(--muted);font-weight:600}
+input[type=text],input[type=email],input[type=tel],select,textarea{font:inherit;font-size:1rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:13px 14px;width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{flex-direction:row;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:9px 14px;cursor:pointer;color:var(--ink);font-weight:500}
+.chips input{accent-color:var(--accent)}
+.chips label:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.formnav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.err{color:var(--hot);font-size:.85rem;min-height:1.2em}
+.done{display:grid;gap:10px;text-align:left}
+.ps{max-width:760px;border-left:3px solid var(--accent);padding-left:20px;display:grid;gap:12px}
+.ps p{font-size:1.05rem}
+footer{border-top:1px solid var(--line);padding-block:28px;color:var(--dim);font-size:.85rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+/* sticky mobile CTA */
+.mcta{position:fixed;left:0;right:0;bottom:0;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:flex;gap:10px;align-items:center}
+.mcta .btn{flex:1;padding:13px}
+.mcta .p{font-family:var(--mono);font-size:.75rem;color:var(--muted);line-height:1.2}
+.mcta .p b{display:block;color:var(--ink);font-size:.95rem}
+@media (min-width:900px){.mcta{display:none}}
+.reveal{transition:opacity .6s ease,transform .6s ease}
+@media (prefers-reduced-motion:reduce){.wave span,.dot{animation:none}.leadcard,.reveal{transition:none}}
+</style>
+</head>
+<body>
+
+
+<header class="top"><div class="wrap">
+  <a class="logo" href="./" aria-label="GetSnipers home">
+    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M3 11V3h8M21 3h8v8M29 21v8h-8M11 29H3v-8" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="16" r="4.6" fill="var(--accent)"/></svg>
+    GetSnipers<small>/ ROOFING</small>
+  </a>
+  <nav class="links" aria-label="Page sections">
+    <a href="./">All services</a><a href="#how">How it works</a><a href="#calc">Your numbers</a><a href="#offer">Pricing</a><a href="#faq">FAQ</a>
+  </nav>
+  <a class="btn small" href="#start">Get my free install</a>
+</div></header>
+
+<main id="top">
+<!-- 1-4: callout, promise, subheadline, proof -->
+<section class="hero" style="padding:0">
+  <canvas id="radar" width="720" height="720" aria-hidden="true"></canvas>
+  <div class="wrap grid">
+    <div class="stack">
+      <span class="callout"><span class="dot"></span>For Texas roofing contractors · storm season ready</span>
+      <h1>Every missed call answered, qualified and <span class="hl">on your phone in 60 seconds.</span></h1>
+      <p class="lead">When a homeowner with a leaking roof hits your voicemail, they call the next roofer on Google. Our AI receptionist picks up 24/7, takes their details and sends you the lead before your competitor even sees the call. <b style="color:var(--ink)">$147/month. You pay $0 until we catch your first 3 qualified leads.</b></p>
+      <div class="trybox">
+        <div style="display:grid;gap:2px;min-width:0">
+          <span class="fine" style="font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase">Don't trust us. Call it.</span>
+          <span class="num" id="demoNum">469-694-3967</span>
+        </div>
+        <button class="copy" type="button" id="copyNum">Copy number</button>
+        <span class="fine" style="flex-basis:100%">Pretend you're a homeowner with hail damage. 60 seconds. You'll hear exactly what your customers hear.</span>
+      </div>
+      <div class="ctas">
+        <a class="btn" href="#start">Claim my free install →</a>
+        <a class="btn ghost" href="#calc">What are missed calls costing me?</a>
+      </div>
+      <div class="trust"><span>Done-for-you setup</span><span>Keep your number</span><span>No contract</span><span>Cancel anytime</span></div>
+    </div>
+
+    <div class="console" aria-label="Example call handled by the AI receptionist">
+      <div class="bar"><span>Incoming · <b>(972) 555-0183</b> · 7:12 PM</span><span class="live"><i></i>AI answering</span></div>
+      <div class="wave" aria-hidden="true"></div>
+      <div class="tx" id="tx"></div>
+      <div class="leadcard" id="leadcard">
+        <div class="leadhead"><span class="tag">EMERGENCY</span><span style="color:var(--muted)">Sent to owner · 7:13 PM · 1m 40s call</span></div>
+        <dl class="lf">
+          <dt>Name</dt><dd>Maria Lopez</dd>
+          <dt>Phone</dt><dd>(972) 555-0183</dd>
+          <dt>Address</dt><dd>1428 Oak Hollow Dr, Plano 75023</dd>
+          <dt>Problem</dt><dd>Hail damage, active leak upstairs</dd>
+          <dt>Insurance</dt><dd>Yes, wants to file a claim</dd>
+        </dl>
+      </div>
+      <div class="foot"><span>Example call. Names and numbers are made up.</span><button class="replay" type="button" id="replay">▶ Replay call</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5: lead-in on the problem -->
+<div class="strip"><div class="wrap stats">
+  <div class="stat"><b>~$10,000</b><span>average roof replacement in the US, most jobs $7,500–$14,000</span><br><a href="https://www.beside.com/blog/ai-receptionist-for-roofers">Fixr data via Beside</a></div>
+  <div class="stat"><b>7 PM</b><span>when homeowners find the leak: after your office closed and your crew went home</span></div>
+  <div class="stat"><b>1 job</b><span>caught covers years of this service. Do the math below with your own numbers.</span></div>
+</div></div>
+
+<!-- 6: hero mechanism -->
+<section id="how"><div class="wrap">
+  <div class="sechead">
+    <span class="k">Why you're losing jobs</span>
+    <h2>Voicemail, answering services and DIY bots all leak leads</h2>
+    <p class="lead">You already know calls slip through. Here's why the usual fixes don't stop it.</p>
+  </div>
+  <div class="mech">
+    <div class="fail"><span class="x">✕ Voicemail</span><h3>Nobody leaves one</h3><ul><li>Panicked homeowners hang up and call the next roofer</li><li>You call back hours later, the job is gone</li></ul></div>
+    <div class="fail"><span class="x">✕ Answering service</span><h3>Takes a message, sells nothing</h3><ul><li>$300–$800+/month for a few dozen calls</li><li>Doesn't know roofing, can't tell an emergency from a quote</li></ul></div>
+    <div class="fail"><span class="x">✕ DIY AI tool</span><h3>Cheap, but it's your job to run</h3><ul><li>You write the script, test it, fix it at 11 PM</li><li>Answers once, then nobody follows up</li></ul></div>
+  </div>
+  <div class="win">
+    <div class="stack">
+      <span class="k">The Storm-Ready Lead Catcher</span>
+      <h2 style="font-size:clamp(1.9rem,3.6vw,2.6rem)">We run it for you, end to end</h2>
+      <p class="muted">Built and tuned for roofing calls by us. You don't touch software. You just get leads.</p>
+    </div>
+    <ol>
+      <li><div><b>Missed calls forward to your AI receptionist</b><span>Same number. Works after hours, on weekends, or when you're on a roof.</span></div></li>
+      <li><div><b>It asks what a good office manager would</b><span>Name, phone, address and ZIP, is water coming in right now, is insurance involved.</span></div></li>
+      <li><div><b>You get the lead in seconds</b><span>Emergencies flagged at the top. Spam and sales calls filtered out.</span></div></li>
+      <li><div><b>Nobody slips away</b><span>Quiet homeowners get friendly follow-ups for 21 days, so the job doesn't go to someone else.</span></div></li>
+    </ol>
+  </div>
+</div></section>
+
+<!-- calculator: build value -->
+<section id="calc" style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap">
+  <div class="sechead">
+    <span class="k">Your numbers</span>
+    <h2>What are missed calls costing you?</h2>
+    <p class="lead">Move the sliders to match your business. Check your phone's missed-call log for a real starting point.</p>
+  </div>
+  <div class="calc">
+    <div class="panel">
+      <div class="field"><div class="row"><span>Missed calls per week</span><b id="vM">10</b></div><input id="M" type="range" min="1" max="80" value="10" aria-label="Missed calls per week"></div>
+      <div class="field"><div class="row"><span>Share that are real jobs</span><b id="vQ">30%</b></div><input id="Q" type="range" min="5" max="80" step="5" value="30" aria-label="Share that are real jobs"></div>
+      <div class="field"><div class="row"><span>Average job value</span><b id="vJ">$10,000</b></div><input id="J" type="range" min="1000" max="30000" step="500" value="10000" aria-label="Average job value"></div>
+      <div class="field"><div class="row"><span>Jobs you'd win if you'd answered</span><b id="vW">20%</b></div><input id="W" type="range" min="5" max="60" step="5" value="20" aria-label="Win rate"></div>
+      <p class="fine">All four numbers are your assumptions. We don't promise a result.</p>
+    </div>
+    <div class="panel result">
+      <span class="k">Revenue walking to competitors</span>
+      <div class="big" id="oR">$26,000</div>
+      <span class="muted" style="margin-top:-12px">per month</span>
+      <div class="rows">
+        <div><span>Real jobs missed per month</span><b id="oJ">13</b></div>
+        <div><span>Jobs you'd likely win</span><b id="oW">2.6</b></div>
+        <div><span>Per year</span><b id="oY">$312,000</b></div>
+        <div><span>Our price</span><b>$147/mo</b></div>
+      </div>
+      <div class="payback" id="oP">One caught job pays for 5.7 years of this service.</div>
+    </div>
+  </div>
+</div></section>
+
+<!-- offer: stack, bonuses, price, scarcity -->
+<section id="offer"><div class="wrap">
+  <div class="sechead">
+    <span class="k">One offer. Everything included.</span>
+    <h2>Pick what you want switched on. It's all in the price.</h2>
+    <p class="lead">No upsells, no add-on menu. Tell us what fits your business and we set it up. Flip the switches to build your setup.</p>
+  </div>
+  <div class="offer">
+    <div class="items" id="items"></div>
+    <aside class="price" aria-label="Price">
+      <span class="k">Your price</span>
+      <div class="amt">$147<small> / month</small></div>
+      <div class="zero">$0 until we catch your first 3 qualified leads<span>Setup is free. If we don't deliver, you never pay.</span></div>
+      <div class="your" id="your"></div>
+      <p class="fine">Includes 400 call minutes a month. Busy storm month? Extra minutes are $0.25 each, and we tell you before you go over.</p>
+      <div class="scar"><b style="color:var(--ink)">5 new roofers a month, max.</b></div>
+      <p class="fine" style="margin-top:-8px">We set up every account by hand, so we limit how many we take on.</p>
+      <a class="btn" href="#start">Claim my free install →</a>
+      <button class="nope" type="button" data-nope>No thanks, I'd rather keep paying for leads I already earned.</button>
+    </aside>
+  </div>
+</div></section>
+
+<!-- guarantee -->
+<section style="padding-top:0"><div class="wrap">
+  <div class="guar">
+    <div class="seal">Zero<br>risk<br>promise</div>
+    <div class="stack" style="gap:10px">
+      <h2 style="font-size:clamp(1.8rem,3.4vw,2.4rem)">You don't pay a cent until it works</h2>
+      <p class="muted">We install everything for free. Your first bill comes only after we've caught 3 qualified leads for you: homeowners in your area who asked for a repair, replacement or inspection and left a name, address and phone number. Spam, sales calls and wrong numbers never count. After that, cancel any month, no contract, no questions.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- compare -->
+<section style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap">
+  <div class="sechead">
+    <span class="k">Compare</span>
+    <h2>What you get for $147</h2>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th></th><th>Voicemail</th><th>Answering service</th><th>DIY AI tool</th><th class="us">GetSnipers</th></tr></thead>
+      <tbody>
+        <tr><td>Monthly cost</td><td>$0</td><td>$300–$800+</td><td>$30–$99 + your time</td><td class="us"><b>$147</b>, $0 until 3 leads</td></tr>
+        <tr><td>Answers 24/7</td><td><span class="n">✕</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td><td class="us"><span class="y">✓</span></td></tr>
+        <tr><td>Knows roofing, flags emergencies</td><td><span class="n">✕</span></td><td>Sometimes</td><td>If you build it</td><td class="us"><span class="y">✓</span> built for roofing</td></tr>
+        <tr><td>Set up and tuned for you</td><td>-</td><td>Partly</td><td><span class="n">✕</span> you do it</td><td class="us"><span class="y">✓</span> done for you</td></tr>
+        <tr><td>21-day follow-up</td><td><span class="n">✕</span></td><td><span class="n">✕</span></td><td>Rarely</td><td class="us"><span class="y">✓</span></td></tr>
+        <tr><td>Website chat included</td><td><span class="n">✕</span></td><td><span class="n">✕</span></td><td>Extra</td><td class="us"><span class="y">✓</span></td></tr>
+        <tr><td>Pay only after results</td><td>-</td><td><span class="n">✕</span></td><td><span class="n">✕</span></td><td class="us"><span class="y">✓</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="fine" style="margin-top:12px">Answering service and DIY tool prices from public pricing pages: <a href="https://www.beside.com/blog/ai-receptionist-for-roofers">Beside</a>, <a href="https://roofr.com/ai-receptionist">Roofr</a>, <a href="https://www.quo.com/answering-service/roofing">Quo</a>.</p>
+</div></section>
+
+<!-- FAQ -->
+<section id="faq"><div class="wrap">
+  <div class="sechead"><span class="k">Questions</span><h2>Before you ask</h2></div>
+  <div class="faq">
+    <details><summary>Do I need a new phone number?</summary><p>No. Your existing number forwards unanswered and after-hours calls to the receptionist. You choose when it answers, and you can turn it off any time.</p></details>
+    <details><summary>Will callers know it's AI?</summary><p>Yes. It introduces itself as your virtual assistant and says the call is recorded. It never gives prices or promises on your behalf. Homeowners mostly care that someone picked up.</p></details>
+    <details><summary>How do I know the leads are real?</summary><p>Every lead comes with the caller's number, the time and a transcript of the call. Call any of them back yourself.</p></details>
+    <details><summary>What counts as a qualified lead?</summary><p>A homeowner in your service area who asks for a repair, replacement or inspection and leaves a name, address and phone number. Spam, sales calls and wrong numbers don't count.</p></details>
+    <details><summary>What happens after a big hailstorm?</summary><p>The receptionist takes every call at once, no busy signal. Your plan includes 400 minutes a month; extra minutes are $0.25 each and we warn you before you go over.</p></details>
+    <details><summary>How long does setup take?</summary><p>Usually a few days. We need 20 minutes with you to learn your services, service area and how you want emergencies handled. We do the rest.</p></details>
+    <details><summary>Can I cancel?</summary><p>Any month. No contract, no cancellation fee.</p></details>
+  </div>
+</div></section>
+
+<!-- form: detailed CTA -->
+<section id="start" style="background:var(--bg2);border-top:1px solid var(--line)"><div class="wrap" style="display:grid;gap:30px">
+  <div class="sechead" style="margin-bottom:0">
+    <span class="k">Free install</span>
+    <h2>Stop handing jobs to the next roofer on Google</h2>
+    <p class="lead">Three quick steps. We'll reply within one working day with a 20-minute setup call. Your receptionist can be live the same week.</p>
+  </div>
+  <div class="formcard">
+    <div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+    <form id="f" name="roofer-install" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate><input type="hidden" name="form-name" value="roofer-install"><p hidden><label>Leave empty<input name="bot-field"></label></p><input type="hidden" name="wants">
+      <div class="fs" data-step="1">
+        <label for="co">Company name<input id="co" name="company" type="text" autocomplete="organization" required></label>
+        <label for="city">Main city you serve<input id="city" name="city" type="text" placeholder="e.g. Plano, TX" required></label>
+      </div>
+      <div class="fs" data-step="2" hidden>
+        <span style="font-weight:600;color:var(--muted);font-size:.88rem">How many calls do you miss in a typical week?</span>
+        <div class="chips">
+          <label><input type="radio" name="miss" value="1-5" checked>1–5</label>
+          <label><input type="radio" name="miss" value="6-15">6–15</label>
+          <label><input type="radio" name="miss" value="16-30">16–30</label>
+          <label><input type="radio" name="miss" value="30+">30+</label>
+          <label><input type="radio" name="miss" value="unknown">No idea</label>
+        </div>
+        <span style="font-weight:600;color:var(--muted);font-size:.88rem">What do you want switched on?</span>
+        <div class="chips" id="wants"></div>
+      </div>
+      <div class="fs" data-step="3" hidden>
+        <label for="nm">Your name<input id="nm" name="name" type="text" autocomplete="name" required></label>
+        <label for="em">Email<input id="em" name="email" type="email" autocomplete="email" required></label>
+        <label for="ph">Phone (optional)<input id="ph" name="phone" type="tel" autocomplete="tel"></label>
+      </div>
+      <p class="err" id="err" role="alert"></p>
+      <div class="formnav">
+        <button class="btn ghost small" type="button" id="back" hidden>← Back</button>
+        <button class="btn" type="submit" id="next">Next →</button>
+      </div>
+      <p class="fine" style="margin:0">By sending this you agree we can contact you about your request. See our <a href="privacy.html">Privacy Policy</a>.</p>
+    </form>
+    <div class="done" id="done" hidden>
+      <span class="k">Got it</span>
+      <h3>You're on the list.</h3>
+      <p class="muted">We'll email you within one working day to book your 20-minute setup call. In the meantime, call the demo number above and hear what your customers will hear.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- PS: cost of inaction -->
+<section><div class="wrap">
+  <div class="ps">
+    <span class="k">P.S.</span>
+    <p><b>Short version:</b> we answer the calls you miss, send you the leads in seconds, and you pay nothing until we've caught your first 3.</p>
+    <p class="muted">Or don't, and next storm season the same thing happens again: the phone rings at 7 PM, nobody picks up, and a $10,000 roof goes to whoever answered first. You won't even know it happened.</p>
+    <div><a class="btn" href="#start">Claim my free install →</a></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 GetSnipers · After-Hours Catcher for roofers · [Company name, number and registered address to be added]</span><span><a href="./" style="color:var(--muted)">All services</a> · <a href="clinics.html" style="color:var(--muted)">Clinics</a> · <a href="privacy.html" style="color:var(--muted)">Privacy</a> · <a href="terms.html" style="color:var(--muted)">Terms</a> · <a href="legal-notice.html" style="color:var(--muted)">Legal notice</a> · getsnipers@icloud.com</span></div></footer>
+
+<div class="mcta"><div class="p"><b>$147/mo</b>$0 until 3 leads</div><a class="btn" href="#start">Get my free install</a></div>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const RM=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const usd=n=>"$"+Math.round(n).toLocaleString("en-US");
+
+/* waveform bars */
+const wv=document.querySelector(".wave");for(let i=0;i<46;i++){const s=document.createElement("span");s.style.animationDelay=(-(i*0.09)%1.1)+"s";wv.appendChild(s)}
+
+/* call transcript: complete at rest, replay types it out */
+const script=[
+ ["ai","Thanks for calling Lone Star Roofing, this is the virtual assistant. Is this about a roof repair or an inspection?"],
+ ["home","Hail last night cracked a bunch of shingles and there's water coming through the ceiling."],
+ ["ai","I'm sorry. Is water coming in right now? And what's the address and ZIP code?"],
+ ["home","Yes, upstairs bedroom. 1428 Oak Hollow Drive, 75023."],
+ ["ai","Got it. Are you planning to file an insurance claim?"],
+ ["home","Yes."],
+ ["ai","I'm sending this to the team as an emergency now. Someone will call you back shortly."]
+];
+const tx=$("tx");
+function render(full){tx.innerHTML="";script.forEach(([w,t])=>{const d=document.createElement("div");d.className="line "+w;d.innerHTML=`<span class="who">${w==="ai"?"AI":"Caller"}</span><p>${full?t:""}</p>`;tx.appendChild(d)})}
+render(true);
+let playing=false;
+async function play(){
+  if(playing||RM)return;playing=true;render(false);const lc=$("leadcard");lc.classList.add("wait");
+  const ps=tx.querySelectorAll("p");
+  for(let i=0;i<script.length;i++){const t=script[i][1];for(let c=1;c<=t.length;c+=2){ps[i].textContent=t.slice(0,c);await new Promise(r=>setTimeout(r,16))}ps[i].textContent=t;await new Promise(r=>setTimeout(r,280))}
+  lc.classList.remove("wait");playing=false;
+}
+$("replay").addEventListener("click",play);
+
+/* copy demo number */
+$("copyNum").addEventListener("click",e=>{const t=$("demoNum").textContent;const b=e.currentTarget;
+  const done=()=>{b.textContent="Copied";setTimeout(()=>b.textContent="Copy number",1600)};
+  try{navigator.clipboard.writeText(t).then(done,()=>{sel()})}catch(_){sel()}
+  function sel(){const r=document.createRange();r.selectNodeContents($("demoNum"));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Selected"}});
+
+/* radar */
+const cv=$("radar"),cx=cv.getContext("2d");const W=cv.width,H=cv.height,C=W/2,R=W/2-10;
+const echoes=Array.from({length:42},()=>{const a=Math.random()*Math.PI*2,d=R*(.2+Math.random()*.78);return{a,d,s:2+Math.random()*4,l:0}});
+function col(){return getComputedStyle(document.documentElement).getPropertyValue("--radar").trim()||"#4cc38a"}
+let ang=0;
+function draw(){
+  const c=col();cx.clearRect(0,0,W,H);cx.strokeStyle=c;cx.globalAlpha=.35;cx.lineWidth=1;
+  for(let i=1;i<=4;i++){cx.beginPath();cx.arc(C,C,R*i/4,0,Math.PI*2);cx.stroke()}
+  cx.beginPath();cx.moveTo(C-R,C);cx.lineTo(C+R,C);cx.moveTo(C,C-R);cx.lineTo(C,C+R);cx.stroke();
+  const g=cx.createConicGradient?cx.createConicGradient(ang-0.6,C,C):null;
+  if(g){g.addColorStop(0,"transparent");g.addColorStop(.09,c);g.addColorStop(.1,"transparent");cx.globalAlpha=.25;cx.fillStyle=g;cx.beginPath();cx.arc(C,C,R,0,Math.PI*2);cx.fill()}
+  echoes.forEach(e=>{let diff=(ang-e.a)%(Math.PI*2);if(diff<0)diff+=Math.PI*2;if(diff<.05)e.l=1;e.l=Math.max(RM?.6:0,e.l-.006);cx.globalAlpha=e.l*.9;cx.fillStyle=c;cx.beginPath();cx.arc(C+Math.cos(e.a)*e.d,C+Math.sin(e.a)*e.d,e.s,0,Math.PI*2);cx.fill()});
+  cx.globalAlpha=1;
+}
+if(RM){echoes.forEach(e=>e.l=.6);draw()}else{(function loop(){ang=(ang+0.012)%(Math.PI*2);draw();requestAnimationFrame(loop)})()}
+
+/* calculator */
+const fmt=(id,v)=>$(id).textContent=v;
+function calc(){const M=+$("M").value,Q=+$("Q").value,J=+$("J").value,Wn=+$("W").value;
+  fmt("vM",M);fmt("vQ",Q+"%");fmt("vJ",usd(J));fmt("vW",Wn+"%");
+  const jobs=M*4.33*Q/100,won=jobs*Wn/100,rev=won*J;
+  fmt("oJ",Math.round(jobs));fmt("oW",won.toFixed(1));fmt("oR",usd(rev));fmt("oY",usd(rev*12));
+  const yrs=J/(147*12);$("oP").innerHTML=`One caught job pays for <b>${yrs>=1?yrs.toFixed(1)+" years":Math.round(J/147)+" months"}</b> of this service.`}
+["M","Q","J","W"].forEach(i=>$(i).addEventListener("input",calc));calc();
+
+/* offer stack with switches */
+const feats=[
+ ["rec","AI receptionist 24/7","Answers missed and after-hours calls, flags emergencies",true],
+ ["alert","Instant lead alerts","An email with name, address, problem and insurance, seconds after the call",true],
+ ["fu","21-day follow-up","Friendly check-ins when a homeowner goes quiet",true],
+ ["chat","Website AI chat","Captures leads from your website day and night",false],
+ ["report","Monthly results report","Calls answered, leads caught, emergencies, in one page",true],
+ ["setup","Done-for-you setup and tuning","We build, test and improve it from real calls",true]];
+const items=$("items"),wants=$("wants");
+feats.forEach(([k,t,d,on])=>{
+  const el=document.createElement("div");el.className="item";el.dataset.on=on;
+  el.innerHTML=`<div><b>${t}<span class="inc">INCLUDED</span></b><span>${d}</span></div><button class="sw" role="switch" aria-checked="${on}" aria-label="${t}" data-k="${k}"></button>`;
+  items.appendChild(el);
+  const ch=document.createElement("label");ch.innerHTML=`<input type="checkbox" value="${k}" ${on?"checked":""}>${t}`;wants.appendChild(ch);
+});
+function summary(){const on=[...items.querySelectorAll(".sw")].filter(s=>s.getAttribute("aria-checked")==="true");
+  $("your").innerHTML=`<span>Your setup: <b>${on.length} of ${feats.length}</b> features switched on</span><span>Price stays <b>$147/month</b> either way.</span>`}
+items.addEventListener("click",e=>{const s=e.target.closest(".sw");if(!s)return;const v=s.getAttribute("aria-checked")!=="true";
+  s.setAttribute("aria-checked",v);s.closest(".item").dataset.on=v;
+  const cb=wants.querySelector(`input[value="${s.dataset.k}"]`);if(cb)cb.checked=v;summary()});
+summary();
+document.querySelectorAll("[data-nope]").forEach(b=>b.addEventListener("click",()=>{b.textContent="Fair enough. The demo number stays open if you change your mind.";}));
+
+/* multi-step form */
+let step=1;const f=$("f"),bars=document.querySelectorAll(".steps i");
+function show(){f.querySelectorAll(".fs").forEach(s=>s.hidden=+s.dataset.step!==step);bars.forEach((b,i)=>b.classList.toggle("on",i<step));
+  $("back").hidden=step===1;$("next").textContent=step===3?"Claim my free install →":"Next →";$("err").textContent=""}
+$("back").addEventListener("click",()=>{step--;show()});
+f.addEventListener("submit",e=>{e.preventDefault();
+  const cur=f.querySelector(`.fs[data-step="${step}"]`);const bad=[...cur.querySelectorAll("input[required]")].find(i=>!i.value.trim()||(i.type==="email"&&!/^\S+@\S+\.\S+$/.test(i.value)));
+  if(bad){$("err").textContent=bad.type==="email"?"Please enter a valid email so we can reach you.":"Please fill in this field to continue.";bad.focus();return}
+  if(step<3){step++;show();f.querySelector(`.fs[data-step="${step}"] input`)?.focus();return}
+  sendForm(f).then(()=>{f.hidden=true;document.querySelector(".steps").hidden=true;$("done").hidden=false}).catch(()=>{$("err").textContent="Sorry, that didn't send. Please email getsnipers@icloud.com."})});
+function sendForm(form){const live=/(^|\.)getsnipers\.com$|\.netlify\.app$/.test(location.hostname);if(!live)return Promise.resolve();
+ const w=form.querySelector('input[name="wants"]');if(w){w.value=[...form.querySelectorAll('input[type=checkbox]:checked')].map(c=>c.value).join(", ")}
+ return fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(new FormData(form)).toString()}).then(r=>{if(!r.ok)throw new Error("send")})}
+
+show();
+})();
+</script>
+
+</body>
+</html>

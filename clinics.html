@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rebook for Clinics</title>
+<meta name="description" content="Rebook wins back lapsed clients for UK aesthetic clinics. Done for you, £197/month, £0 until we've booked your first 10 appointments.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+/* Layout: "treatment card" editorial page for UK clinic owners. Porcelain + plum, serif display with italic accents.
+   Order follows Sabri's selling system: callout > promise > live demo > problem > mechanism (lapse timeline) > calculator > stack/offer > guarantee > compare > FAQ > form > PS */
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#f5f4f7; --bg2:#eeebf1; --panel:#ffffff; --panel2:#faf8fb; --line:#e2dde6;
+  --ink:#1d1720; --muted:#62596a; --dim:#8c8493;
+  --accent:#7a2e5c; --accent-ink:#ffffff; --soft:#f3e6ee; --soft2:#ead3e1;
+  --ok:#2f7a5a; --ok-soft:#e3f1ea; --warn:#9a6a12;
+  --display:"Fraunces",Georgia,"Times New Roman",serif; --body:"Public Sans",system-ui,-apple-system,sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --r:14px; color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#141016; --bg2:#19141c; --panel:#1f1922; --panel2:#251e29; --line:#352d3a;
+  --ink:#f0eaf2; --muted:#ab9fb2; --dim:#857a8c;
+  --accent:#e29bc4; --accent-ink:#1d1119; --soft:#3a2433; --soft2:#4a2c40;
+  --ok:#6cc596; --ok-soft:#1f3328; --warn:#e0b25a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141016; --bg2:#19141c; --panel:#1f1922; --panel2:#251e29; --line:#352d3a;
+  --ink:#f0eaf2; --muted:#ab9fb2; --dim:#857a8c;
+  --accent:#e29bc4; --accent-ink:#1d1119; --soft:#3a2433; --soft2:#4a2c40;
+  --ok:#6cc596; --ok-soft:#1f3328; --warn:#e0b25a; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.62;-webkit-font-smoothing:antialiased;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+@media (min-width:900px){body{padding-bottom:0}}
+img{max-width:100%}[hidden]{display:none!important}
+.wrap{max-width:1140px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+section{padding-block:76px}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.06;letter-spacing:-.015em;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.5rem,6vw,4.4rem)} h2{font-size:clamp(2rem,4.2vw,3rem)} h3{font-size:1.3rem;letter-spacing:-.005em}
+h1 em,h2 em{font-style:italic;font-weight:400;color:var(--accent)}
+p{margin:0} a{color:var(--accent)}
+.k{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);display:inline-flex;align-items:center;gap:8px}
+.k::before{content:"";width:18px;height:1px;background:currentColor}
+.lead{font-size:1.15rem;color:var(--muted);max-width:60ch}
+.muted{color:var(--muted)} .fine{font-size:.82rem;color:var(--dim)}
+.stack{display:grid;gap:18px;align-content:start}
+.sechead{display:grid;gap:14px;max-width:760px;margin-bottom:38px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--accent);color:var(--accent-ink);font-family:var(--body);font-weight:700;font-size:1rem;padding:15px 24px;border-radius:999px;border:0;text-decoration:none;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease;box-shadow:0 12px 30px -14px var(--accent)}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.small{padding:10px 18px;font-size:.9rem}
+.nope{display:inline-block;margin-top:6px;font-size:.85rem;color:var(--dim);text-decoration:underline;text-underline-offset:3px;cursor:pointer;background:none;border:0;padding:0;font-family:inherit;text-align:center}
+:is(.btn,a,button,input,select,textarea,summary,[role="switch"]):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+/* header */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
+.logo{display:inline-flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-family:var(--display);font-weight:600;font-size:1.4rem}
+.logo small{font-family:var(--mono);font-size:.62rem;color:var(--dim);letter-spacing:.1em;font-weight:500}
+nav.links{display:none;gap:24px;font-weight:600;font-size:.92rem}
+nav.links a{color:var(--muted);text-decoration:none} nav.links a:hover{color:var(--ink)}
+@media (min-width:920px){nav.links{display:flex}}
+.top .btn{display:none} @media (min-width:640px){.top .btn{display:inline-flex}}
+/* hero */
+.hero{border-bottom:1px solid var(--line);background:radial-gradient(1200px 500px at 85% -10%,var(--soft),transparent 60%)}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:52px;align-items:center;padding-block:56px 76px}
+@media (max-width:920px){.hero .grid{grid-template-columns:minmax(0,1fr);gap:36px;padding-block:36px 56px}}
+.callout{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--muted);justify-self:start}
+.callout i{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.86rem;color:var(--muted)}
+.trust span{display:inline-flex;align-items:center;gap:7px} .trust span::before{content:"✓";color:var(--ok);font-weight:700}
+.promise{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:var(--r);background:var(--ok-soft);border:1px solid var(--ok)}
+.promise b{display:block}
+.promise .z{font-family:var(--display);font-size:2.1rem;line-height:1;color:var(--ok);font-weight:600}
+/* demo console */
+.console{background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:0 30px 70px -40px rgba(40,10,30,.45);overflow:hidden;min-width:0}
+.console .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--panel2);font-family:var(--mono);font-size:.72rem;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:12px 16px 0}
+.chip{font:600 .78rem var(--body);padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.thread{display:grid;gap:10px;padding:14px 16px}
+.msg{max-width:90%;padding:11px 13px;border-radius:14px;font-size:.89rem}
+.msg.out{background:var(--soft);justify-self:end;border-bottom-right-radius:4px}
+.msg.in{background:var(--bg);border:1px solid var(--line);justify-self:start;border-bottom-left-radius:4px}
+.who{font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:-6px}
+.who.r{justify-self:end}
+.diary{margin:2px 16px 16px;border-radius:12px;border:1px solid var(--ok);background:var(--ok-soft);padding:12px 14px;display:grid;gap:4px;transition:opacity .4s,transform .4s}
+.diary.wait{opacity:0;transform:translateY(6px)}
+.diary .k{color:var(--ok)}
+.console .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted)}
+.replay{font:600 .76rem var(--mono);background:none;border:1px solid var(--line);color:var(--ink);padding:6px 10px;border-radius:999px;cursor:pointer}
+/* proof strip */
+.strip{background:var(--bg2);border-bottom:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;padding-block:38px}
+@media (max-width:760px){.stats{grid-template-columns:minmax(0,1fr)}}
+.stat b{display:block;font-family:var(--display);font-size:2.6rem;line-height:1;font-weight:600}
+.stat span{color:var(--muted);font-size:.92rem} .stat a{font-size:.75rem;color:var(--dim)}
+/* mechanism */
+.mech{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:900px){.mech{grid-template-columns:minmax(0,1fr)}}
+.fail{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:grid;gap:10px;align-content:start}
+.fail .x{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:#b4233c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fail .x{color:#f08a9b}}
+:root[data-theme="dark"] .fail .x{color:#f08a9b}
+.fail ul{margin:0;padding-left:18px;color:var(--muted);font-size:.93rem;display:grid;gap:4px}
+.win{margin-top:16px;border:1px solid var(--accent);background:linear-gradient(135deg,var(--soft),transparent 70%),var(--panel);border-radius:20px;padding:30px;display:grid;gap:26px}
+.tl{overflow-x:auto}
+.tl svg{display:block;min-width:720px;width:100%;height:auto}
+.tl text{font-family:var(--body);fill:var(--ink)}
+.tl .lab{font-family:var(--mono);font-size:11px;fill:var(--muted);letter-spacing:.06em}
+.tl .sub{font-size:12.5px;fill:var(--muted)}
+.steps4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media (max-width:900px){.steps4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.steps4{grid-template-columns:minmax(0,1fr)}}
+.st{display:grid;gap:6px;align-content:start;border-top:1px solid var(--accent);padding-top:12px}
+.st span{font-family:var(--mono);font-size:.72rem;color:var(--accent)} .st p{color:var(--muted);font-size:.92rem}
+/* calculator */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media (max-width:900px){.calc{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px;display:grid;gap:22px;align-content:start;min-width:0}
+.field{display:grid;gap:8px}
+.field .row{display:flex;justify-content:space-between;gap:10px;font-size:.92rem;color:var(--muted)}
+.field .row b{font-family:var(--mono);color:var(--ink);font-weight:500}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:6px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--accent);border:3px solid var(--panel);box-shadow:0 0 0 1px var(--accent);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--accent);border:3px solid var(--panel);cursor:pointer}
+.result{background:var(--panel2)}
+.big{font-family:var(--display);font-size:clamp(3rem,7vw,4.4rem);line-height:.95;color:var(--accent);font-weight:600;font-variant-numeric:tabular-nums}
+.rows{display:grid;gap:10px}
+.rows div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px;font-size:.95rem}
+.rows b{font-family:var(--mono);font-weight:500;font-variant-numeric:tabular-nums}
+.payback{background:var(--ok-soft);border:1px solid var(--ok);border-radius:12px;padding:14px 16px;font-weight:600}
+/* offer */
+.offer{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:20px;align-items:start}
+@media (max-width:900px){.offer{grid-template-columns:minmax(0,1fr)}}
+.items{display:grid;gap:10px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;transition:border-color .2s,background .2s}
+.item[data-on="true"]{border-color:var(--accent);background:linear-gradient(90deg,var(--soft),transparent 60%),var(--panel)}
+.item b{display:block} .item span{color:var(--muted);font-size:.88rem}
+.item .inc{font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;color:var(--ok);margin-left:6px}
+.sw{width:50px;height:28px;border-radius:999px;background:var(--line);position:relative;border:0;cursor:pointer;flex:none;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--panel);box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .2s}
+.sw[aria-checked="true"]{background:var(--accent)} .sw[aria-checked="true"]::after{transform:translateX(22px)}
+.price{position:sticky;top:92px;background:var(--panel);border:1px solid var(--accent);border-radius:20px;padding:26px;display:grid;gap:16px}
+.price .amt{font-family:var(--display);font-size:4.2rem;line-height:.9;font-weight:600}
+.price .amt small{font-family:var(--body);font-size:1rem;color:var(--muted);font-weight:500}
+.zero{background:var(--ok-soft);border:1px solid var(--ok);border-radius:12px;padding:12px 14px;font-weight:700}
+.zero span{display:block;font-weight:400;font-size:.88rem;color:var(--muted)}
+.your{font-size:.88rem;color:var(--muted);display:grid;gap:4px} .your b{color:var(--ink)}
+/* guarantee */
+.guar{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;border:1px solid var(--line);border-radius:20px;padding:30px;background:var(--panel)}
+@media (max-width:700px){.guar{grid-template-columns:minmax(0,1fr)}}
+.seal{width:130px;height:130px;border-radius:50%;border:1.5px solid var(--ok);outline:6px solid var(--ok-soft);display:grid;place-items:center;text-align:center;font-family:var(--display);font-style:italic;color:var(--ok);font-size:1.25rem;line-height:1.1;padding:14px}
+/* compare */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:.92rem}
+th,td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+th.us,td.us{background:var(--soft)} th.us{color:var(--accent)}
+.y{color:var(--ok);font-weight:700} .n{color:var(--dim);font-weight:700}
+tr:last-child td{border-bottom:0}
+/* faq */
+.faq{display:grid;gap:10px;max-width:820px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:0 20px}
+summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:700;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--mono);color:var(--accent);font-size:1.2rem;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);padding-bottom:18px;max-width:68ch}
+/* form */
+.formcard{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:30px;display:grid;gap:22px;max-width:660px}
+.bars{display:flex;gap:8px} .bars i{flex:1;height:5px;border-radius:5px;background:var(--line);transition:background .3s} .bars i.on{background:var(--accent)}
+.fs{display:grid;gap:14px}
+label{display:grid;gap:6px;font-size:.88rem;color:var(--muted);font-weight:600}
+input[type=text],input[type=email],input[type=tel],select{font:inherit;font-size:1rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:13px 14px;width:100%}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:9px 14px;cursor:pointer;color:var(--ink);font-weight:500}
+.opts input{accent-color:var(--accent)}
+.opts label:has(input:checked){border-color:var(--accent);background:var(--soft)}
+.formnav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.err{color:#b4233c;font-size:.85rem;min-height:1.2em}
+.ps{max-width:760px;border-left:2px solid var(--accent);padding-left:22px;display:grid;gap:12px}
+.ps p{font-size:1.05rem}
+footer{border-top:1px solid var(--line);padding-block:28px;color:var(--dim);font-size:.85rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer a{color:var(--muted)}
+.mcta{position:fixed;left:0;right:0;bottom:0;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:flex;gap:10px;align-items:center}
+.mcta .btn{flex:1;padding:13px} .mcta .p{font-family:var(--mono);font-size:.75rem;color:var(--muted);line-height:1.2} .mcta .p b{display:block;color:var(--ink);font-size:.95rem}
+@media (min-width:900px){.mcta{display:none}}
+@media (prefers-reduced-motion:reduce){.diary,.item,.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="logo" href="./" aria-label="GetSnipers home">
+    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M3 11V3h8M21 3h8v8M29 21v8h-8M11 29H3v-8" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="16" r="4.6" fill="var(--accent)"/></svg>
+    Rebook<small>BY GETSNIPERS</small>
+  </a>
+  <nav class="links" aria-label="Page sections">
+    <a href="./">All services</a><a href="#how">How it works</a><a href="#calc">Your numbers</a><a href="#offer">Pricing</a><a href="#faq">FAQ</a>
+  </nav>
+  <a class="btn small" href="#start">Get my free audit</a>
+</div></header>
+
+<main id="top">
+<section class="hero" style="padding:0"><div class="wrap grid">
+  <div class="stack">
+    <span class="callout"><i></i>For UK aesthetic clinics &amp; med spas</span>
+    <h1>Your past clients, back in your diary. <em>You pay nothing until we've booked 10.</em></h1>
+    <p class="lead">Most clinics have hundreds of clients who came once and never returned. Rebook writes to each one in your clinic's name, answers every reply and books them in. Done for you, start to finish.</p>
+    <div class="promise"><span class="z">£0</span><div><b>until we've booked your first 10 appointments</b><span class="fine">Then £197/month, everything included. No contract.</span></div></div>
+    <div class="ctas">
+      <a class="btn" href="#start">Get my free Dormant Revenue Audit →</a>
+      <a class="btn ghost" href="#calc">What is my list worth?</a>
+    </div>
+    <div class="trust"><span>Done-for-you</span><span>UK GDPR &amp; PECR compliant</span><span>Works with Pabau, Fresha, Phorest</span><span>Cancel anytime</span></div>
+  </div>
+
+  <div class="console" aria-label="Example: how Rebook wins back a lapsed client">
+    <div class="bar"><span>Live example · pick a treatment</span><span>Email · your clinic name</span></div>
+    <div class="chips" role="group" aria-label="Treatment" id="tchips"></div>
+    <div class="thread" id="thread"></div>
+    <div class="diary" id="diary">
+      <span class="k">Added to your diary</span>
+      <b id="dline">Sat 10:15 · Sarah Mitchell · Botox top-up</b>
+      <span class="fine" id="dsub">Reminder sent the day before · conversation saved</span>
+    </div>
+    <div class="foot"><span>Example. Names are made up.</span><button class="replay" type="button" id="replay">▶ Replay</button></div>
+  </div>
+</div></section>
+
+<div class="strip"><div class="wrap stats">
+  <div class="stat"><b>5×</b><span>cheaper to win back a lapsed client than to win a new one</span><br><a href="https://www.zenoti.com/en-uk/thecheckin/win-back-lapsed-medspa-patients">Zenoti</a></div>
+  <div class="stat"><b>60–90 days</b><span>after the last visit is when win-back works best. Most clinics never message in that window.</span><br><a href="https://www.zenoti.com/en-uk/thecheckin/win-back-lapsed-medspa-patients">Zenoti</a></div>
+  <div class="stat"><b>37%</b><span>of first rebookings cancel. That's why reminders are part of Rebook, not an extra.</span><br><a href="https://www.zenoti.com/en-uk/thecheckin/win-back-lapsed-medspa-patients">Zenoti</a></div>
+</div></div>
+
+<section id="how"><div class="wrap">
+  <div class="sechead">
+    <span class="k">Why clients stay lost</span>
+    <h2>The usual fixes <em>don't</em> bring them back</h2>
+  </div>
+  <div class="mech">
+    <div class="fail"><span class="x">✕ Clinic software recall</span><h3>A tool, not a team</h3><ul><li>Pabau and Consentz can send recalls, but someone has to write them</li><li>Replies sit in an inbox until reception has time</li></ul></div>
+    <div class="fail"><span class="x">✕ Discount blasts</span><h3>Cheapens your brand</h3><ul><li>"20% off this week" to everyone looks desperate</li><li>Trains clients to wait for the next offer</li></ul></div>
+    <div class="fail"><span class="x">✕ Marketing agencies</span><h3>Pay before it works</h3><ul><li>Monthly retainers whether or not anyone books</li><li>Reports full of opens and clicks, not appointments</li></ul></div>
+  </div>
+  <div class="win">
+    <div class="stack" style="gap:10px;max-width:720px">
+      <span class="k">Treatment-Cycle Recall</span>
+      <h2 style="font-size:clamp(1.8rem,3.4vw,2.5rem)">The right message at the <em>right moment</em> for each client</h2>
+      <p class="muted">Every client is placed on a timeline by their last visit and treatment. The message, the timing and whether there's an offer all depend on where they sit.</p>
+    </div>
+    <div class="tl" aria-label="Timeline of how Rebook contacts clients by time since last visit">
+      <svg viewBox="0 0 1000 190" role="img">
+        <line x1="40" y1="70" x2="960" y2="70" stroke="var(--line)" stroke-width="2"/>
+        <line x1="40" y1="70" x2="960" y2="70" stroke="var(--accent)" stroke-width="2" stroke-dasharray="4 6"/>
+        <g>
+          <circle cx="130" cy="70" r="9" fill="var(--accent)"/><text class="lab" x="130" y="40" text-anchor="middle">30–60 DAYS</text>
+          <text x="130" y="105" text-anchor="middle" font-weight="700" font-size="15">Check-in</text>
+          <text class="sub" x="130" y="126" text-anchor="middle">"Thinking about your</text><text class="sub" x="130" y="143" text-anchor="middle">next top-up?"</text>
+        </g>
+        <g>
+          <circle cx="375" cy="70" r="9" fill="var(--accent)"/><text class="lab" x="375" y="40" text-anchor="middle">60–90 DAYS</text>
+          <text x="375" y="105" text-anchor="middle" font-weight="700" font-size="15">Personal note</text>
+          <text class="sub" x="375" y="126" text-anchor="middle">Warm, no discount.</text><text class="sub" x="375" y="143" text-anchor="middle">Best win-back window</text>
+        </g>
+        <g>
+          <circle cx="625" cy="70" r="9" fill="var(--accent)"/><text class="lab" x="625" y="40" text-anchor="middle">90–180 DAYS</text>
+          <text x="625" y="105" text-anchor="middle" font-weight="700" font-size="15">A reason to return</text>
+          <text class="sub" x="625" y="126" text-anchor="middle">New treatment, season,</text><text class="sub" x="625" y="143" text-anchor="middle">results they'd want</text>
+        </g>
+        <g>
+          <circle cx="870" cy="70" r="9" fill="var(--accent)"/><text class="lab" x="870" y="40" text-anchor="middle">180+ DAYS</text>
+          <text x="870" y="105" text-anchor="middle" font-weight="700" font-size="15">Welcome-back offer</text>
+          <text class="sub" x="870" y="126" text-anchor="middle">Only here, only in</text><text class="sub" x="870" y="143" text-anchor="middle">the last message</text>
+        </g>
+        <text class="lab" x="40" y="178">LAST VISIT →</text>
+      </svg>
+    </div>
+    <div class="steps4">
+      <div class="st"><span>Step 1</span><h3>You send one export</h3><p>Clients with no visit in 60+ days, from your booking system.</p></div>
+      <div class="st"><span>Step 2</span><h3>You approve the words</h3><p>Messages in your clinic's name and tone. Nothing goes out without your OK.</p></div>
+      <div class="st"><span>Step 3</span><h3>Every reply answered</h3><p>Price and time questions answered within minutes. Medical questions go to your team.</p></div>
+      <div class="st"><span>Step 4</span><h3>They're in your diary</h3><p>With a reminder the day before, and a review request after.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="calc" style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap">
+  <div class="sechead"><span class="k">Your numbers</span><h2>What is your <em>forgotten list</em> worth?</h2><p class="lead">Move the sliders to match your clinic. The booking rate is your own assumption; we don't promise a number.</p></div>
+  <div class="calc">
+    <div class="panel">
+      <div class="field"><div class="row"><span>Clients with no visit in 60+ days</span><b id="vL">800</b></div><input id="L" type="range" min="100" max="5000" step="50" value="800" aria-label="Lapsed clients"></div>
+      <div class="field"><div class="row"><span>Average treatment value</span><b id="vV">£250</b></div><input id="V" type="range" min="50" max="900" step="10" value="250" aria-label="Average treatment value"></div>
+      <div class="field"><div class="row"><span>Share who rebook</span><b id="vR">3%</b></div><input id="R" type="range" min="1" max="10" step="0.5" value="3" aria-label="Share who rebook"></div>
+      <div class="field"><div class="row"><span>Visits per returning client per year</span><b id="vF">2</b></div><input id="F" type="range" min="1" max="6" step="1" value="2" aria-label="Visits per year"></div>
+    </div>
+    <div class="panel result">
+      <span class="k">Revenue back in your diary</span>
+      <div class="big" id="oRev">£6,000</div>
+      <span class="muted" style="margin-top:-12px">from the first booking alone</span>
+      <div class="rows">
+        <div><span>Clients rebooked</span><b id="oB">24</b></div>
+        <div><span>Value over their next year</span><b id="oY">£12,000</b></div>
+        <div><span>Our price</span><b>£197/mo, £0 until 10 bookings</b></div>
+      </div>
+      <div class="payback" id="oP">One rebooked client covers more than a month of Rebook.</div>
+    </div>
+  </div>
+</div></section>
+
+<section id="offer"><div class="wrap">
+  <div class="sechead"><span class="k">One offer. Everything included.</span><h2>Switch on what fits your clinic. <em>It's all in the price.</em></h2><p class="lead">No add-on menu and no upsells. Flip the switches to build your setup; we configure it for you.</p></div>
+  <div class="offer">
+    <div class="items" id="items"></div>
+    <aside class="price" aria-label="Price">
+      <span class="k">Your price</span>
+      <div class="amt">£197<small> / month</small></div>
+      <div class="zero">£0 until we've booked your first 10 appointments<span>Setup is free. We book them, so you can see every one.</span></div>
+      <p class="fine" style="margin:0">That's less than one anti-wrinkle appointment a month.</p>
+      <div class="your" id="your"></div>
+      <div><b>5 new clinics a month, max.</b><p class="fine">Every setup is done by hand, so we limit how many we take on.</p></div>
+      <a class="btn" href="#start">Get my free audit →</a>
+      <button class="nope" type="button" data-nope>No thanks, my diary is already full.</button>
+    </aside>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="guar">
+  <div class="seal">Proof<br>before<br>payment</div>
+  <div class="stack" style="gap:10px">
+    <h2 style="font-size:clamp(1.8rem,3.4vw,2.4rem)">You don't pay a penny until <em>10 clients are booked</em></h2>
+    <p class="muted">A booked appointment means a past client replied, chose a real time in your diary and got a confirmation. Every one comes with the full conversation. After the first 10, it's £197 a month, and you can cancel any month.</p>
+  </div>
+</div></div></section>
+
+<section style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap">
+  <div class="sechead"><span class="k">Compare</span><h2>What you get for £197</h2></div>
+  <div class="tablewrap"><table>
+    <thead><tr><th></th><th>Do nothing</th><th>Clinic software recall</th><th>Marketing agency</th><th class="us">Rebook</th></tr></thead>
+    <tbody>
+      <tr><td>Monthly cost</td><td>£0, clients stay lost</td><td>Software fee + staff time</td><td>Retainer, from ~$800/mo (published examples)</td><td class="us"><b>£197</b>, £0 until 10 bookings</td></tr>
+      <tr><td>Messages written for you</td><td>-</td><td><span class="n">✕</span> your team writes</td><td><span class="y">✓</span></td><td class="us"><span class="y">✓</span></td></tr>
+      <tr><td>Replies answered and booked</td><td>-</td><td><span class="n">✕</span> your team replies</td><td>Rarely</td><td class="us"><span class="y">✓</span> within minutes</td></tr>
+      <tr><td>Timed by treatment cycle</td><td>-</td><td>If you set it up</td><td>Sometimes</td><td class="us"><span class="y">✓</span></td></tr>
+      <tr><td>Reminders + review requests</td><td>-</td><td>Partly</td><td><span class="n">✕</span></td><td class="us"><span class="y">✓</span></td></tr>
+      <tr><td>Pay only after results</td><td>-</td><td><span class="n">✕</span></td><td><span class="n">✕</span></td><td class="us"><span class="y">✓</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="fine" style="margin-top:12px">Agency retainers vary and are mostly quoted privately; published examples start from about $800/month (<a href="https://www.webtonic.io/blog/best-email-marketing-agencies-for-medical-spa-aesthetics">Web Tonic list</a>).</p>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <div class="sechead"><span class="k">Questions</span><h2>Before you ask</h2></div>
+  <div class="faq">
+    <details><summary>Is this allowed under GDPR?</summary><p>We only contact your own past clients, by email, about services like the ones they had before: the "soft opt-in" under the UK's PECR rules. Every message has an unsubscribe line and opt-outs are removed at once. We sign a <a href="dpa.html">data processing agreement</a> with you and never sell or reuse your list.</p></details>
+    <details><summary>We already use Pabau, Fresha or Phorest. Why do we need this?</summary><p>Keep them. Those tools hold your diary and can send messages, but someone still has to write them, answer replies and book people in. Rebook does that work and books straight into the system you already use.</p></details>
+    <details><summary>Will clients know it's automated?</summary><p>Messages come from your clinic and are approved by you. Medical questions, complaints and anything sensitive go to a real person at your clinic.</p></details>
+    <details><summary>Do you give discounts away?</summary><p>No by default. The first messages are personal and offer-free. A welcome-back offer, if you want one, only appears for clients gone 6+ months, in the last message, and you choose it.</p></details>
+    <details><summary>What counts as a booked appointment?</summary><p>A past client who replied, picked a real time in your diary and received a confirmation. Every booking comes with the conversation behind it.</p></details>
+    <details><summary>What about SMS?</summary><p>We start with email. Texts only go to clients who agreed to receive them from you.</p></details>
+    <details><summary>How fast does it start?</summary><p>Usually within a week: one export from you, one 20-minute call to approve the wording, then the first messages go out.</p></details>
+  </div>
+</div></section>
+
+<section id="start" style="background:var(--bg2);border-top:1px solid var(--line)"><div class="wrap" style="display:grid;gap:30px">
+  <div class="sechead" style="margin-bottom:0">
+    <span class="k">Free Dormant Revenue Audit</span>
+    <h2>Find out what your list could <em>bring back</em></h2>
+    <p class="lead">Three quick steps. Within 48 hours you get an estimate of how many lapsed clients you have by treatment and what they're worth, and a slot for a 20-minute call. Yours to keep whether you work with us or not.</p>
+  </div>
+  <div class="formcard">
+    <div class="bars" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+    <form id="f" name="clinic-audit" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate><input type="hidden" name="form-name" value="clinic-audit"><p hidden><label>Leave empty<input name="bot-field"></label></p><input type="hidden" name="wants">
+      <div class="fs" data-step="1">
+        <label for="cl">Clinic name<input id="cl" name="clinic" type="text" autocomplete="organization" required></label>
+        <label for="town">Town or city<input id="town" name="town" type="text" placeholder="e.g. Chelsea, London" required></label>
+      </div>
+      <div class="fs" data-step="2" hidden>
+        <span style="font-weight:600;color:var(--muted);font-size:.88rem">Roughly how many clients are on your books?</span>
+        <div class="opts">
+          <label><input type="radio" name="size" value="<500">Under 500</label>
+          <label><input type="radio" name="size" value="500-2000" checked>500–2,000</label>
+          <label><input type="radio" name="size" value="2000-5000">2,000–5,000</label>
+          <label><input type="radio" name="size" value="5000+">5,000+</label>
+        </div>
+        <label for="sys">Booking system
+          <select id="sys" name="booking-system"><option>Pabau</option><option>Fresha</option><option>Phorest</option><option>Consentz</option><option>Other / not sure</option></select>
+        </label>
+        <span style="font-weight:600;color:var(--muted);font-size:.88rem">What do you want switched on?</span>
+        <div class="opts" id="wants"></div>
+      </div>
+      <div class="fs" data-step="3" hidden>
+        <label for="nm">Your name<input id="nm" name="name" type="text" autocomplete="name" required></label>
+        <label for="em">Work email<input id="em" name="email" type="email" autocomplete="email" required></label>
+        <label for="ph">Phone (optional)<input id="ph" name="phone" type="tel" autocomplete="tel"></label>
+      </div>
+      <p class="err" id="err" role="alert"></p>
+      <div class="formnav"><button class="btn ghost small" type="button" id="back" hidden>← Back</button><button class="btn" type="submit" id="next">Next →</button></div>
+      <p class="fine" style="margin:0">By sending this you agree we can contact you about your request. See our <a href="privacy.html">Privacy Policy</a>.</p>
+    </form>
+    <div id="done" hidden class="stack" style="gap:10px">
+      <span class="k">Got it</span><h3>Your audit is on its way.</h3>
+      <p class="muted">We'll email you within one working day to arrange the export. Nothing is sent to your clients until you've approved every word.</p>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap"><div class="ps">
+  <span class="k">P.S.</span>
+  <p><b>Short version:</b> we win back clients you've already paid to acquire, book them into your diary, and you pay nothing until 10 are booked.</p>
+  <p class="muted">Or leave the list as it is. Twelve months from now it's longer, the clients on it have found another clinic, and the revenue never shows up anywhere, so you never notice it went.</p>
+  <div><a class="btn" href="#start">Get my free audit →</a></div>
+</div></div></section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 GetSnipers · Rebook for clinics · [Company name, number and registered address to be added]</span><span><a href="./">All services</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="dpa.html">DPA</a> · <a href="legal-notice.html">Legal notice</a> · getsnipers@icloud.com</span></div></footer>
+<div class="mcta"><div class="p"><b>£0</b>until 10 bookings</div><a class="btn" href="#start">Get my free audit</a></div>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const gbp=n=>"£"+Math.round(n).toLocaleString("en-GB");
+/* demo: treatment-aware conversation */
+const T={
+ botox:{label:"Botox",name:"Sarah",full:"Sarah Mitchell",ago:"about 4 months",line:"Anti-wrinkle results usually soften around now, so you may be due a top-up.",slot:"Sat 10:15",what:"Anti-wrinkle top-up"},
+ filler:{label:"Lip filler",name:"Olivia",full:"Olivia Bennett",ago:"about 9 months",line:"Lip filler often settles around this point, so it's a good time for a quick review.",slot:"Thu 16:30",what:"Lip filler review"},
+ hydra:{label:"HydraFacial",name:"Emma",full:"Emma Clarke",ago:"about 3 months",line:"Skin usually loves a refresh every 4–6 weeks, and it's been a little longer.",slot:"Tue 13:00",what:"HydraFacial"},
+ profhilo:{label:"Profhilo",name:"Lucy",full:"Lucy Evans",ago:"about 7 months",line:"Profhilo is usually topped up every 6 months to keep the glow.",slot:"Wed 11:45",what:"Profhilo maintenance"}
+};
+let cur="botox",playing=false;
+const tchips=$("tchips");
+Object.entries(T).forEach(([k,v])=>{const b=document.createElement("button");b.className="chip";b.type="button";b.textContent=v.label;b.setAttribute("aria-pressed",k===cur);b.onclick=()=>{cur=k;tchips.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b));build(true);play()};tchips.appendChild(b)});
+function conv(t){return[
+ ["out",`Hi ${t.name}, it's been ${t.ago} since your ${t.label.toLowerCase()} with us. ${t.line} Would you like me to find you a time?`],
+ ["in","Yes please, what do you have?"],
+ ["out",`I have ${t.slot} or the same time next week. Which suits you?`],
+ ["in",`${t.slot.split(" ")[0]} is perfect!`]]}
+function build(full){const t=T[cur];const th=$("thread");th.innerHTML="";
+  conv(t).forEach(([d,txt])=>{const w=document.createElement("div");w.className="who"+(d==="out"?" r":"");w.textContent=d==="out"?"Your clinic":t.name+" · last visit "+t.ago+" ago";th.appendChild(w);
+    const m=document.createElement("div");m.className="msg "+d;m.dataset.t=txt;m.textContent=full?txt:"";th.appendChild(m)});
+  $("dline").textContent=`${t.slot} · ${t.full} · ${t.what}`}
+build(true);
+async function play(){if(playing||RM)return;playing=true;build(false);const d=$("diary");d.classList.add("wait");
+  for(const m of $("thread").querySelectorAll(".msg")){const t=m.dataset.t;for(let c=1;c<=t.length;c+=3){m.textContent=t.slice(0,c);await new Promise(r=>setTimeout(r,14))}m.textContent=t;await new Promise(r=>setTimeout(r,300))}
+  d.classList.remove("wait");playing=false}
+$("replay").onclick=play;
+/* calculator */
+function calc(){const L=+$("L").value,V=+$("V").value,R=+$("R").value,F=+$("F").value;
+  $("vL").textContent=L.toLocaleString("en-GB");$("vV").textContent=gbp(V);$("vR").textContent=R+"%";$("vF").textContent=F;
+  const b=Math.round(L*R/100);$("oB").textContent=b;$("oRev").textContent=gbp(b*V);$("oY").textContent=gbp(b*V*F);
+  const months=V/197;$("oP").textContent=months>=1?`One rebooked client covers ${months.toFixed(1)} months of Rebook.`:`About ${Math.ceil(197/V)} rebooked clients cover a month of Rebook.`}
+["L","V","R","F"].forEach(i=>$(i).addEventListener("input",calc));calc();
+/* offer stack */
+const feats=[
+ ["recall","Treatment-Cycle Recall campaign","Personal messages to every lapsed client, timed by treatment",true],
+ ["replies","Replies answered and booked","Price and time questions answered within minutes, booked into your diary",true],
+ ["remind","Appointment reminders","The day before, to cut cancellations and no-shows",true],
+ ["reviews","Google review requests","Sent after the visit, when clients are happiest",true],
+ ["chat","Website AI chat","Answers new enquiries on your website, day and night",false],
+ ["report","Monthly bookings report","Every booking, with the conversation behind it",true],
+ ["setup","Done-for-you setup + GDPR paperwork","We set it up, write the messages and sign a data processing agreement",true]];
+const items=$("items"),wants=$("wants");
+feats.forEach(([k,t,d,on])=>{const el=document.createElement("div");el.className="item";el.dataset.on=on;
+  el.innerHTML=`<div><b>${t}<span class="inc">INCLUDED</span></b><span>${d}</span></div><button class="sw" role="switch" type="button" aria-checked="${on}" aria-label="${t}" data-k="${k}"></button>`;items.appendChild(el);
+  const l=document.createElement("label");l.innerHTML=`<input type="checkbox" value="${k}" ${on?"checked":""}>${t}`;wants.appendChild(l)});
+function summary(){const n=[...items.querySelectorAll(".sw")].filter(s=>s.getAttribute("aria-checked")==="true").length;
+  $("your").innerHTML=`<span>Your setup: <b>${n} of ${feats.length}</b> switched on</span><span>Price stays <b>£197/month</b> either way.</span>`}
+items.addEventListener("click",e=>{const s=e.target.closest(".sw");if(!s)return;const v=s.getAttribute("aria-checked")!=="true";s.setAttribute("aria-checked",v);s.closest(".item").dataset.on=v;const cb=wants.querySelector(`input[value="${s.dataset.k}"]`);if(cb)cb.checked=v;summary()});
+summary();
+document.querySelectorAll("[data-nope]").forEach(b=>b.addEventListener("click",()=>{b.textContent="Lovely. If that changes, the audit is free and yours to keep."}));
+/* form */
+let step=1;const f=$("f"),bars=document.querySelectorAll(".bars i");
+function show(){f.querySelectorAll(".fs").forEach(s=>s.hidden=+s.dataset.step!==step);bars.forEach((b,i)=>b.classList.toggle("on",i<step));$("back").hidden=step===1;$("next").textContent=step===3?"Get my free audit →":"Next →";$("err").textContent=""}
+$("back").onclick=()=>{step--;show()};
+f.addEventListener("submit",e=>{e.preventDefault();const c=f.querySelector(`.fs[data-step="${step}"]`);
+  const bad=[...c.querySelectorAll("input[required]")].find(i=>!i.value.trim()||(i.type==="email"&&!/^\S+@\S+\.\S+$/.test(i.value)));
+  if(bad){$("err").textContent=bad.type==="email"?"Please enter a valid email so we can send your audit.":"Please fill in this field to continue.";bad.focus();return}
+  if(step<3){step++;show();f.querySelector(`.fs[data-step="${step}"] input`)?.focus();return}
+  sendForm(f).then(()=>{f.hidden=true;document.querySelector(".bars").hidden=true;$("done").hidden=false}).catch(()=>{$("err").textContent="Sorry, that didn't send. Please email getsnipers@icloud.com."})});
+function sendForm(form){const live=/(^|\.)getsnipers\.com$|\.netlify\.app$/.test(location.hostname);if(!live)return Promise.resolve();
+ const w=form.querySelector('input[name="wants"]');if(w){w.value=[...form.querySelectorAll('input[type=checkbox]:checked')].map(c=>c.value).join(", ")}
+ return fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(new FormData(form)).toString()}).then(r=>{if(!r.ok)throw new Error("send")})}
+
+show();
+})();
+</script>
+</body>
+</html>
