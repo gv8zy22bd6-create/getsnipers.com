@@ -98,7 +98,7 @@ h1 .sub{display:block;font-size:.5em;line-height:1.1;margin-top:.35em}
 .trybox{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 16px;border:1px dashed var(--accent);border-radius:var(--r);background:var(--accent-soft)}
 .callbtn{display:inline-flex;align-items:center;gap:6px;font:700 .9rem var(--sans,inherit);padding:10px 16px;border-radius:999px;background:var(--accent);color:#fff;text-decoration:none;white-space:nowrap}
 .callbtn:hover{filter:brightness(1.08)}
-@media (max-width:920px){.hero .stack>.callout{order:1}.hero .stack>h1{order:2}.hero .stack>.trybox{order:3}.hero .stack>.lead{order:4}.hero .stack>.ctas{order:5}.hero .stack>.trust{order:6}}
+.hero .stack>.callout{order:1}.hero .stack>h1{order:2}.hero .stack>.trybox{order:3}.hero .stack>.lead{order:4}.hero .stack>.ctas{order:5}.hero .stack>.trust{order:6}
 .trybox .num{font-family:var(--mono);font-weight:700;font-size:1.1rem;color:var(--ink);user-select:all;white-space:nowrap}
 .copy{font:600 .78rem var(--mono);padding:6px 10px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
 /* call console */
@@ -435,38 +435,24 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <div class="sechead" style="margin-bottom:0">
     <span class="k">Free install</span>
     <h2>Stop handing jobs to the next roofer on Google</h2>
-    <p class="lead">Three quick steps. We'll reply within one working day with a 20-minute setup call. Your receptionist can be live the same week.</p>
+    <p class="lead">One short form, about 30 seconds. We'll reply within one working day with a 20-minute setup call. Your receptionist can be live the same week.</p>
   </div>
   <div class="formcard">
-    <div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+    <div class="steps" aria-hidden="true" hidden></div>
     <form id="f" name="roofer-install" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate><input type="hidden" name="form-name" value="roofer-install"><p hidden><label>Leave empty<input name="bot-field"></label></p><input type="hidden" name="wants">
       <div class="fs" data-step="1">
         <label for="co">Company name<input id="co" name="company" type="text" autocomplete="organization" required></label>
-        <label for="city">Main city you serve<input id="city" name="city" type="text" placeholder="e.g. Plano, TX" required></label>
-      </div>
-      <div class="fs" data-step="2" hidden>
-        <span style="font-weight:600;color:var(--muted);font-size:.88rem">How many calls do you miss in a typical week?</span>
-        <div class="chips">
-          <label><input type="radio" name="miss" value="1-5" checked>1–5</label>
-          <label><input type="radio" name="miss" value="6-15">6–15</label>
-          <label><input type="radio" name="miss" value="16-30">16–30</label>
-          <label><input type="radio" name="miss" value="30+">30+</label>
-          <label><input type="radio" name="miss" value="unknown">No idea</label>
-        </div>
-        <span style="font-weight:600;color:var(--muted);font-size:.88rem">What do you want switched on?</span>
-        <div class="chips" id="wants"></div>
-      </div>
-      <div class="fs" data-step="3" hidden>
         <label for="nm">Your name<input id="nm" name="name" type="text" autocomplete="name" required></label>
         <label for="em">Email<input id="em" name="email" type="email" autocomplete="email" required></label>
         <label for="ph">Mobile number (optional)<input id="ph" name="phone" type="tel" autocomplete="tel" placeholder="e.g. (214) 555-0123"></label>
         <label class="callme"><input type="checkbox" id="cm" name="call-me" value="yes"> <span><b>Have our AI call me with a demo.</b> Your phone rings within 60 seconds (8 AM–9 PM Texas time) and you hear exactly what your customers would. <small style="display:block;margin-top:6px;color:var(--muted)">By ticking this box, I agree that GetSnipers may call the number above once, using an AI-generated voice, to give me a demo. The call is recorded. US numbers only. This is not a condition of buying anything.</small></span></label>
         <label for="hf">Where did you hear about us?<select id="hf" name="heard-from"><option value="">Choose one (optional)</option><option>Google search</option><option>ChatGPT</option><option>Claude</option><option>Gemini</option><option>Perplexity or another AI</option><option>An email from us</option><option>A friend or colleague</option><option>Other</option></select></label>
+        <div id="wants" hidden></div>
       </div>
       <p class="err" id="err" role="alert"></p>
       <div class="formnav">
         <button class="btn ghost small" type="button" id="back" hidden>← Back</button>
-        <button class="btn" type="submit" id="next">Next →</button>
+        <button class="btn" type="submit" id="next">Claim my free install →</button>
       </div>
       <p class="fine" style="margin:0">By sending this you agree we can contact you about your request. See our <a href="privacy.html">Privacy Policy</a>.</p>
     </form>
@@ -583,13 +569,13 @@ document.querySelectorAll("[data-nope]").forEach(b=>b.addEventListener("click",(
 /* multi-step form */
 let step=1;const f=$("f"),bars=document.querySelectorAll(".steps i");
 function show(){f.querySelectorAll(".fs").forEach(s=>s.hidden=+s.dataset.step!==step);bars.forEach((b,i)=>b.classList.toggle("on",i<step));
-  $("back").hidden=step===1;$("next").textContent=step===3?"Claim my free install →":"Next →";$("err").textContent=""}
+  $("back").hidden=step===1;$("next").textContent="Claim my free install →";$("err").textContent=""}
 $("back").addEventListener("click",()=>{step--;show()});
 f.addEventListener("submit",e=>{e.preventDefault();
   const cur=f.querySelector(`.fs[data-step="${step}"]`);const bad=[...cur.querySelectorAll("input[required]")].find(i=>!i.value.trim()||(i.type==="email"&&!/^\S+@\S+\.\S+$/.test(i.value)));
   if(bad){$("err").textContent=bad.type==="email"?"Please enter a valid email so we can reach you.":"Please fill in this field to continue.";bad.focus();return}
-  if(step===3&&$("cm").checked){const d=$("ph").value.replace(/\D/g,"");if(!(d.length===10||(d.length===11&&d[0]==="1"))){$("err").textContent="Enter a US mobile number so our AI can call you, or untick the box.";$("ph").focus();return}}
-  if(step<3){step++;show();f.querySelector(`.fs[data-step="${step}"] input`)?.focus();return}
+  if($("cm").checked){const d=$("ph").value.replace(/\D/g,"");if(!(d.length===10||(d.length===11&&d[0]==="1"))){$("err").textContent="Enter a US mobile number so our AI can call you, or untick the box.";$("ph").focus();return}}
+  if(step<1){step++;show();f.querySelector(`.fs[data-step="${step}"] input`)?.focus();return}
   sendForm(f).then(()=>{f.hidden=true;document.querySelector(".steps").hidden=true;if($("cm").checked){const h=+new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",hour:"numeric",hourCycle:"h23"}).format(new Date());if(h<8||h>=21){$("ringing").textContent="📞 It's outside calling hours in Texas, so our AI will call you at 9 AM Texas time."}$("ringing").hidden=false}$("done").hidden=false}).catch(()=>{$("err").textContent="Sorry, that didn't send. Please email getsnipers@icloud.com."})});
 function sendForm(form){const live=/(^|\.)getsnipers\.com$|\.netlify\.app$/.test(location.hostname);if(!live)return Promise.resolve();
  const w=form.querySelector('input[name="wants"]');if(w){w.value=[...form.querySelectorAll('input[type=checkbox]:checked:not([name=call-me])')].map(c=>c.value).join(", ")}
