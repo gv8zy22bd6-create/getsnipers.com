@@ -60,6 +60,8 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 nav.links{display:none;gap:26px;font-weight:600;font-size:.92rem}
 nav.links a{color:var(--muted);text-decoration:none} nav.links a:hover{color:var(--ink)}
 @media (min-width:900px){nav.links{display:flex}}
+.mnav{display:flex;gap:8px}.mnav a{font-weight:600;font-size:.85rem;color:var(--ink);text-decoration:none;padding:7px 12px;border:1px solid var(--line);border-radius:999px}
+@media (min-width:900px){.mnav{display:none}}
 .top .btn{display:none} @media (min-width:640px){.top .btn{display:inline-flex}}
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
 .hero .grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center;padding-block:60px 76px;position:relative;z-index:1}
@@ -141,6 +143,7 @@ footer a{color:var(--muted)}
     GetSnipers
   </a>
   <nav class="links" aria-label="Main"><a href="roofers.html">For roofers</a><a href="clinics.html">For clinics</a><a href="#how">How we work</a><a href="#faq">FAQ</a></nav>
+  <nav class="mnav" aria-label="Services"><a href="roofers.html">Roofers</a><a href="clinics.html">Clinics</a></nav>
   <a class="btn small" href="#contact">Find my leak</a>
 </div></header>
 
@@ -242,7 +245,7 @@ footer a{color:var(--muted)}
 </div></section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 GetSnipers · [Company name, number and registered address to be added]</span><span><a href="clinics.html">Clinics</a> · <a href="roofers.html">Roofers</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="dpa.html">DPA</a> · <a href="legal-notice.html">Legal notice</a> · getsnipers@icloud.com</span></div></footer>
+<footer><div class="wrap"><span>© 2026 GetSnipers</span><span><a href="clinics.html">Clinics</a> · <a href="roofers.html">Roofers</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="dpa.html">DPA</a> · <a href="legal-notice.html">Legal notice</a> · getsnipers@icloud.com</span></div></footer>
 
 <script>
 (()=>{

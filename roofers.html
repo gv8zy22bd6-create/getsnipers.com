@@ -87,6 +87,9 @@ nav.links a:hover{color:var(--ink)}
 .trust span{display:inline-flex;align-items:center;gap:7px}
 .trust span::before{content:"✓";color:var(--ok);font-weight:700}
 .trybox{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 16px;border:1px dashed var(--accent);border-radius:var(--r);background:var(--accent-soft)}
+.callbtn{display:inline-flex;align-items:center;gap:6px;font:700 .9rem var(--sans,inherit);padding:10px 16px;border-radius:999px;background:var(--accent);color:#fff;text-decoration:none;white-space:nowrap}
+.callbtn:hover{filter:brightness(1.08)}
+@media (max-width:920px){.hero .stack>.callout{order:1}.hero .stack>h1{order:2}.hero .stack>.trybox{order:3}.hero .stack>.lead{order:4}.hero .stack>.ctas{order:5}.hero .stack>.trust{order:6}}
 .trybox .num{font-family:var(--mono);font-weight:700;font-size:1.1rem;color:var(--ink);user-select:all;white-space:nowrap}
 .copy{font:600 .78rem var(--mono);padding:6px 10px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
 /* call console */
@@ -176,8 +179,9 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 @media (max-width:700px){.guar{grid-template-columns:minmax(0,1fr)}}
 .seal{width:132px;height:132px;border-radius:50%;border:2px dashed var(--ok);display:grid;place-items:center;text-align:center;font-family:var(--display);text-transform:uppercase;color:var(--ok);font-size:1.25rem;line-height:1;padding:12px}
 /* compare */
+.swipe{display:none}@media (max-width:700px){.swipe{display:block}}
 .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
-table{border-collapse:collapse;width:100%;min-width:720px;font-size:.92rem}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.92rem}
 th,td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
 th.us,td.us{background:var(--accent-soft)}
@@ -213,6 +217,7 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--dim);font
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 /* sticky mobile CTA */
 .mcta{position:fixed;left:0;right:0;bottom:0;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:flex;gap:10px;align-items:center}
+.mcta{transform:translateY(110%);transition:transform .25s ease}.mcta.on{transform:none}
 .mcta .btn{flex:1;padding:13px}
 .mcta .p{font-family:var(--mono);font-size:.75rem;color:var(--muted);line-height:1.2}
 .mcta .p b{display:block;color:var(--ink);font-size:.95rem}
@@ -247,9 +252,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <div class="trybox">
         <div style="display:grid;gap:2px;min-width:0">
           <span class="fine" style="font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase">Don't trust us. Call it.</span>
-          <span class="num" id="demoNum">469-694-3967</span>
+          <a class="num" id="demoNum" href="tel:+14696943967" style="text-decoration:none">469-694-3967</a>
         </div>
-        <button class="copy" type="button" id="copyNum">Copy number</button>
+        <a class="callbtn" href="tel:+14696943967">📞 Call it now</a><button class="copy" type="button" id="copyNum">Copy number</button>
         <span class="fine" style="flex-basis:100%">Pretend you're a homeowner with hail damage. 60 seconds. You'll hear exactly what your customers hear.</span>
       </div>
       <div class="ctas">
@@ -321,8 +326,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   </div>
   <div class="calc">
     <div class="panel">
-      <div class="field"><div class="row"><span>Missed calls per week</span><b id="vM">10</b></div><input id="M" type="range" min="1" max="80" value="10" aria-label="Missed calls per week"></div>
-      <div class="field"><div class="row"><span>Share that are real jobs</span><b id="vQ">30%</b></div><input id="Q" type="range" min="5" max="80" step="5" value="30" aria-label="Share that are real jobs"></div>
+      <div class="field"><div class="row"><span>Missed calls per week</span><b id="vM">4</b></div><input id="M" type="range" min="1" max="80" value="4" aria-label="Missed calls per week"></div>
+      <div class="field"><div class="row"><span>Share that are real jobs</span><b id="vQ">25%</b></div><input id="Q" type="range" min="5" max="80" step="5" value="25" aria-label="Share that are real jobs"></div>
       <div class="field"><div class="row"><span>Average job value</span><b id="vJ">$10,000</b></div><input id="J" type="range" min="1000" max="30000" step="500" value="10000" aria-label="Average job value"></div>
       <div class="field"><div class="row"><span>Jobs you'd win if you'd answered</span><b id="vW">20%</b></div><input id="W" type="range" min="5" max="60" step="5" value="20" aria-label="Win rate"></div>
       <p class="fine">All four numbers are your assumptions. We don't promise a result.</p>
@@ -384,18 +389,19 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   </div>
   <div class="tablewrap">
     <table>
-      <thead><tr><th></th><th>Voicemail</th><th>Answering service</th><th>DIY AI tool</th><th class="us">GetSnipers</th></tr></thead>
+      <thead><tr><th></th><th class="us">GetSnipers</th><th>Voicemail</th><th>Answering service</th><th>DIY AI tool</th></tr></thead>
       <tbody>
-        <tr><td>Monthly cost</td><td>$0</td><td>$300–$800+</td><td>$30–$99 + your time</td><td class="us"><b>$147</b>, $0 until 3 leads</td></tr>
-        <tr><td>Answers 24/7</td><td><span class="n">✕</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td><td class="us"><span class="y">✓</span></td></tr>
-        <tr><td>Knows roofing, flags emergencies</td><td><span class="n">✕</span></td><td>Sometimes</td><td>If you build it</td><td class="us"><span class="y">✓</span> built for roofing</td></tr>
-        <tr><td>Set up and tuned for you</td><td>-</td><td>Partly</td><td><span class="n">✕</span> you do it</td><td class="us"><span class="y">✓</span> done for you</td></tr>
-        <tr><td>21-day follow-up</td><td><span class="n">✕</span></td><td><span class="n">✕</span></td><td>Rarely</td><td class="us"><span class="y">✓</span></td></tr>
-        <tr><td>Website chat included</td><td><span class="n">✕</span></td><td><span class="n">✕</span></td><td>Extra</td><td class="us"><span class="y">✓</span></td></tr>
-        <tr><td>Pay only after results</td><td>-</td><td><span class="n">✕</span></td><td><span class="n">✕</span></td><td class="us"><span class="y">✓</span></td></tr>
+        <tr><td>Monthly cost</td><td class="us"><b>$147</b>, $0 until 3 leads</td><td>$0</td><td>$300–$800+</td><td>$30–$99 + your time</td></tr>
+        <tr><td>Answers 24/7</td><td class="us"><span class="y">✓</span></td><td><span class="n">✕</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+        <tr><td>Knows roofing, flags emergencies</td><td class="us"><span class="y">✓</span> built for roofing</td><td><span class="n">✕</span></td><td>Sometimes</td><td>If you build it</td></tr>
+        <tr><td>Set up and tuned for you</td><td class="us"><span class="y">✓</span> done for you</td><td>-</td><td>Partly</td><td><span class="n">✕</span> you do it</td></tr>
+        <tr><td>21-day follow-up</td><td class="us"><span class="y">✓</span></td><td><span class="n">✕</span></td><td><span class="n">✕</span></td><td>Rarely</td></tr>
+        <tr><td>Website chat included</td><td class="us"><span class="y">✓</span></td><td><span class="n">✕</span></td><td><span class="n">✕</span></td><td>Extra</td></tr>
+        <tr><td>Pay only after results</td><td class="us"><span class="y">✓</span></td><td>-</td><td><span class="n">✕</span></td><td><span class="n">✕</span></td></tr>
       </tbody>
     </table>
   </div>
+  <p class="fine swipe" style="margin-top:8px">Swipe the table to compare →</p>
   <p class="fine" style="margin-top:12px">Answering service and DIY tool prices from public pricing pages: <a href="https://www.beside.com/blog/ai-receptionist-for-roofers">Beside</a>, <a href="https://roofr.com/ai-receptionist">Roofr</a>, <a href="https://www.quo.com/answering-service/roofing">Quo</a>.</p>
 </div></section>
 
@@ -454,7 +460,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <div class="done" id="done" hidden>
       <span class="k">Got it</span>
       <h3>You're on the list.</h3>
-      <p class="muted">We'll email you within one working day to book your 20-minute setup call. In the meantime, call the demo number above and hear what your customers will hear.</p>
+      <p class="muted">We'll email you within one working day to book your 20-minute setup call. In the meantime, call the demo line and hear what your customers will hear.</p>
+      <p style="margin:4px 0 0"><a class="callbtn" href="tel:+14696943967">📞 Call 469-694-3967</a></p>
     </div>
   </div>
 </div></section>
@@ -470,7 +477,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 </div></section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 GetSnipers · After-Hours Catcher for roofers · [Company name, number and registered address to be added]</span><span><a href="./" style="color:var(--muted)">All services</a> · <a href="clinics.html" style="color:var(--muted)">Clinics</a> · <a href="privacy.html" style="color:var(--muted)">Privacy</a> · <a href="terms.html" style="color:var(--muted)">Terms</a> · <a href="legal-notice.html" style="color:var(--muted)">Legal notice</a> · getsnipers@icloud.com</span></div></footer>
+<footer><div class="wrap"><span>© 2026 GetSnipers · After-Hours Catcher for roofers</span><span><a href="./" style="color:var(--muted)">All services</a> · <a href="clinics.html" style="color:var(--muted)">Clinics</a> · <a href="privacy.html" style="color:var(--muted)">Privacy</a> · <a href="terms.html" style="color:var(--muted)">Terms</a> · <a href="legal-notice.html" style="color:var(--muted)">Legal notice</a> · getsnipers@icloud.com</span></div></footer>
 
 <div class="mcta"><div class="p"><b>$147/mo</b>$0 until 3 leads</div><a class="btn" href="#start">Get my free install</a></div>
 
@@ -575,6 +582,12 @@ function sendForm(form){const live=/(^|\.)getsnipers\.com$|\.netlify\.app$/.test
 
 show();
 })();
+
+/* sticky bar: only between the hero and the form */
+(function(){const bar=document.querySelector(".mcta");if(!bar||!("IntersectionObserver" in window)){bar&&bar.classList.add("on");return}
+const hero=document.querySelector(".hero"),form=document.getElementById("start");const vis=new Map();
+const io=new IntersectionObserver(es=>{es.forEach(e=>vis.set(e.target,e.isIntersecting));bar.classList.toggle("on",![...vis.values()].some(Boolean))},{threshold:0});
+[hero,form].forEach(el=>el&&io.observe(el))})();
 </script>
 
 </body>
