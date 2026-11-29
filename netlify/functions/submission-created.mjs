@@ -1,3 +1,5 @@
+import { getStore } from "@netlify/blobs";
+
 // Runs automatically after every verified Netlify Forms submission.
 // If a roofer ticked "Have our AI call me right now" and left a US number,
 // it asks Vapi to place one outbound demo call to that number.
@@ -13,6 +15,18 @@ export default async (req) => {
 
   const { VAPI_API_KEY, VAPI_ASSISTANT_ID, VAPI_PHONE_NUMBER_ID } = process.env;
   if (!VAPI_API_KEY || !VAPI_ASSISTANT_ID || !VAPI_PHONE_NUMBER_ID) { console.log("call-me: Vapi settings missing"); return new Response("not configured", { status: 200 }); }
+
+  // Abuse guard: one demo call per number per 24h, and at most 15 demo calls per day in total.
+  try {
+    const store = getStore("demo-calls");
+    const day = new Date().toISOString().slice(0, 10);
+    const perNumber = await store.get(`n:${number}`, { type: "json" });
+    if (perNumber && Date.now() - perNumber.at < 24 * 3600 * 1000) { console.log("call-me: number already called in last 24h"); return new Response("dup", { status: 200 }); }
+    const count = (await store.get(`d:${day}`, { type: "json" })) || 0;
+    if (count >= 15) { console.log("call-me: daily cap reached"); return new Response("cap", { status: 200 }); }
+    await store.setJSON(`n:${number}`, { at: Date.now() });
+    await store.setJSON(`d:${day}`, count + 1);
+  } catch (e) { console.log("call-me: guard unavailable, not calling", e?.message); return new Response("guard error", { status: 200 }); }
 
   const name = String(data.name || "").trim().split(/\s+/)[0].slice(0, 40);
   const company = String(data.company || "").trim().slice(0, 80);
