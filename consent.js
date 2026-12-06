@@ -2,7 +2,7 @@
    Cloudflare Web Analytics: cookieless, always on (no consent needed).
    Microsoft Clarity: loads ONLY after the visitor clicks "Accept". */
 (function () {
-  var CLARITY_ID = "";          // Clarity project ID
+  var CLARITY_ID = "zos2mqddr4";          // Clarity project ID
   var CF_TOKEN = "";            // Cloudflare Web Analytics token
   var KEY = "gs_consent";       // "yes" | "no"
 
