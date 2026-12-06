@@ -3,7 +3,7 @@
    Microsoft Clarity: loads ONLY after the visitor clicks "Accept". */
 (function () {
   var CLARITY_ID = "zos2mqddr4";          // Clarity project ID
-  var CF_TOKEN = "";            // Cloudflare Web Analytics token
+  var CF_TOKEN = "c007825d90dc4c7a91e2f9b2f5615f01";            // Cloudflare Web Analytics token
   var KEY = "gs_consent";       // "yes" | "no"
 
   function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
